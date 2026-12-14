@@ -1,0 +1,72 @@
+// Miguel Rodríguez Gallego
+using UnityEngine;
+
+namespace Prototypes.Menu
+{
+    /// <summary>
+    ///     Single place to register the games. Scene names must match the scenes in the build profile
+    ///     (menu <c>Lab/Rebuild scenes and build settings</c> adds them).
+    /// </summary>
+    public static class DemoCatalog
+    {
+        public const string MenuScene = "MainMenu";
+        public const string AppTitle = "Game Prototypes";
+        public const string AppSubtitle = "Small complete games, each built around one mechanic";
+        public const string Author = "Miguel Rodríguez Gallego";
+
+        public const string Arcade = "Arcade";
+        public const string Action = "Action";
+
+        public static readonly string[] Categories = { Arcade, Action };
+
+        public static string CategoryBlurb(string category) => category switch
+        {
+            Arcade => "One rule, easy to learn, hard to put down",
+            _ => "Movement and combat",
+        };
+
+        public static Color CategoryColor(string category) => category switch
+        {
+            Arcade => new Color32(240, 186, 90, 255),
+            _ => new Color32(235, 100, 90, 255),
+        };
+
+        // Original games of my own. Each one takes the starting idea named in Inspiration, never its art, levels or names.
+        public static readonly DemoInfo[] Demos =
+        {
+            new DemoInfo("01", "First Game", "Complete Game Loop", Arcade,
+                "A dodge-the-blocks game from start to finish: input, spawning, difficulty, score, menus and game over.",
+                null, null, null, "Sebastian Lague, \"Create a Game\" and \"Our First Game\" series"),
+
+            new DemoInfo("02", "Tiny Planet", "Spherical Gravity", Arcade,
+                "A game on a planet small enough to walk around in seconds.",
+                null, null, null, "Ludum Dare 38 theme, \"A Small World\""),
+
+            new DemoInfo("03", "Chore Rush", "Time Management", Arcade,
+                "Juggle household jobs against the clock before everything piles up.",
+                null, null, null, "Sebastian Lague, \"Super Chore Man\""),
+
+            new DemoInfo("04", "Blade Platformer", "2.5D Combat", Action,
+                "A 2.5D platformer with sword combat, dashes and enemies with simple patterns.",
+                null, null, null, "Sebastian Lague, \"Swordface 2.5D\""),
+
+            new DemoInfo("05", "Deep Dive", "Underwater Movement", Action,
+                "An underwater arcade game where momentum and buoyancy are the challenge.",
+                null, null, null, "Sebastian Lague, \"Swordfish\""),
+        };
+
+        public static bool TryGet(string scene, out DemoInfo demo)
+        {
+            foreach (var d in Demos)
+            {
+                if (d.Playable && d.Scene == scene)
+                {
+                    demo = d;
+                    return true;
+                }
+            }
+            demo = default;
+            return false;
+        }
+    }
+}

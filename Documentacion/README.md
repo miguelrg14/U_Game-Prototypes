@@ -1,0 +1,25 @@
+# Documentación · Game Prototypes
+
+Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho distinto y qué queda por hacer.
+
+## Método de trabajo
+
+1. Ver el vídeo o leer el artículo de referencia.
+2. Leer el código original **solo como referencia** (los repos de Sebastian Lague están migrados en
+   `Sebastian-Lague_Studies/My project/Assets/SebastianLague/Rxx_*`).
+3. Cerrar el original y escribir la demo desde cero en este repo: núcleo en C# puro (`Scripts/Core`), un
+   MonoBehaviour con `[DemoScene("Nombre")]` y tests EditMode que **midan** algo.
+4. Añadir algo que el original no tenga y contarlo en el README.
+5. Registrar la demo en `_Menu/Scripts/DemoCatalog.cs` y ejecutar **Lab → Rebuild scenes and build settings**.
+
+## Hoja de ruta
+
+| # | Demo | Referencia | Qué aporto yo |
+|---|------|------------|---------------|
+| 01 | Primer juego completo | Lague, *Create-a-Game* (`R09`), *Our-First-Game* (`R26`) | Bucle completo, guardado de récord |
+| 02 | Planeta diminuto | Ludum Dare 38 (`R20`) | Gravedad esférica propia |
+| 03 | Tareas contra reloj | Lague, *Super-Chore-Man* (`R39`) | Diseño propio de niveles |
+| 04 | Plataformas 2.5D con espada | Lague, *Swordface2_5D* (`R40`) | Combate y enemigos propios |
+| 05 | Arcade submarino | Lague, *Swordfish* (`R41`) | Flotabilidad e inercia |
+
+> Juegos propios: solo se toma la idea de partida, nunca arte, niveles ni nombres de los originales.
