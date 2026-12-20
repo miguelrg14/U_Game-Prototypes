@@ -14,7 +14,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 |---|-----------|------|--------|
 | 01 | Complete game loop · difficulty ramp · bot playtest | First game | ✅ |
 | 02 | Spherical gravity · great circles · 1/r² jumps | Tiny planet | ✅ |
-| 03 | Time management | Chore rush | Planned |
+| 03 | Time management · BFS paths · scheduling policies measured | Chore rush | ✅ |
 | 04 | 2.5D combat | Blade platformer | Planned |
 | 05 | Underwater movement | Deep dive | Planned |
 
@@ -25,13 +25,14 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | **01 · First game** | **01 · Title** |
 |---|---|
 | ![The dodge game 21 seconds in, played by the bot: blocks fall, redder when faster, and the difficulty chart has climbed to 76 %](docs/media/01_first_game.png) | ![The title screen with the best score and the settings panel](docs/media/01_first_game_title.png) |
-| **02 · Tiny planet** | |
-| ![A small green planet with trees and rocks; the player stands on a red mark where a comet is about to land](docs/media/02_tiny_planet.png) | |
+| **02 · Tiny planet** | **03 · Chore rush** |
+| ![A small green planet with trees and rocks; the player stands on a red mark where a comet is about to land](docs/media/02_tiny_planet.png) | ![A floor plan of six rooms with six stations; chores show a time bar over the station, and the scheduler walks the player to the next one](docs/media/03_chore_rush.png) |
 
 ## Highlights
 
 - **First game (01).** A dodge-the-blocks game with every part of a finished game: title, play, game over, again, and a best score kept in player prefs behind an interface, so the tests use memory instead. The rules run on a fixed 1/120 s step from a seed, so one seed and one set of inputs always replay the same game. Difficulty eases in over about 45 s: blocks come more often (0.75 s to 0.16 s) and fall faster (5 to 13 m/s). Passing a block within 25 cm scores a near miss. A bot that weighs each spot on the floor by the blocks about to land there plays the game, and measures it: standing still lasts about 6 s, the bot about 37 s (median of 10 seeds, 27–46 s), and at full difficulty it always loses.
 - **Tiny planet (02).** A planet 6 m in radius. On the ground the player moves by rotating about the planet's centre, and the heading rotates with it, so walking straight ahead follows a great circle and comes back to the start facing the same way (37.7 m, 7.5 s). In the air, gravity points at the centre and weakens as 1/r², integrated with velocity Verlet: plain semi-implicit Euler lost 3 % of a jump's height. A jump at 8 m/s rises 2.18 m where constant gravity would give 1.6 m, and the jump slider stops below the escape speed √(2 g R) = 15.5 m/s. Comets mark the spot they will hit with a growing red disc. Half aim near the player, and one is due every 2.2 s, falling to 0.6 s. A bot that walks to safe crystals and flees marks lasts the full 5 minutes in all six test seeds; standing still lasts about 17 s.
+- **Chore rush (03).** A floor plan of six rooms with six stations. Chores appear at free stations with a deadline of 14–22 s and 1.5–3.5 s of work, more often as the day goes on. The player walks there, by click or number key, along paths from a breadth-first search done once per station, and works by standing on it. Five missed chores end the day. Four scheduling policies can play it, and 12 seeded days measure them in chores done: nearest 18.1, earliest deadline 10.3, least slack 14.9, and the nearest chore that can still be finished 18.3. Once there is more to do than time, chasing the earliest deadline is the worst choice, because it walks to chores that are already lost.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -40,6 +41,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 |----------|----------------|
 | `Prototypes.FirstGame.Tests` | The same seed and inputs replay the same game, another seed does not; the spawn interval only falls and the fall speed only rises, to their limits; a block on the player ends the run, a block 10 cm aside is dodged and counted as a near miss, one far away is only dodged; the best score is saved, a worse run does not lower it, and a new game reads it back; standing still loses within 20 s, the bot lasts over four times longer, and even the bot loses before ten minutes |
 | `Prototypes.TinyPlanet.Tests` | Walking straight ahead stays on the surface and on one great circle (1 cm) and returns to the start facing the same way; a jump peaks at the height energy gives under 1/r² gravity (2 %), above the constant-gravity height, and lands where it left; a comet lands on its mark, hits a player beside it, misses one on the far side, and misses one who jumps at the last moment; walking onto a crystal scores and a new one appears at least 3 m away; random directions are uniform (a 30° cap gets a quarter of them); the bot outlasts standing still more than twice over and takes over ten crystals a game |
+| `Prototypes.ChoreRush.Tests` | Every station can be reached, paths are as long as the breadth-first distance, never cross a wall and move one cell at a time, and walls make walks longer than the straight line; work only happens on the station, and a chore takes the walk plus its work to the frame; a player who stands still loses after exactly five misses with nothing done; changing destination mid-walk keeps to floor and grid lines and arrives; one seed plays the same day twice; policies are measured over 12 days: the shortest walk does over 1.5 times what the earliest deadline does, least slack beats earliest deadline, and the nearest chore still in time is at least as good as the nearest |
 
 ## How to run
 
@@ -63,6 +65,7 @@ Project/                        Unity project
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
     01_FirstGame/               Dodge: a whole game loop with a difficulty ramp and a playtesting bot
     02_TinyPlanet/              Walk round a 6 m planet, take crystals, dodge comets
+    03_ChoreRush/               Chores against the clock, and four scheduling policies measured
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```

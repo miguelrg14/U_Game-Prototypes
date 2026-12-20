@@ -55,8 +55,15 @@ namespace Prototypes.Menu
                 "Ludum Dare 38 theme, \"A Small World\""),
 
             new DemoInfo("03", "Chore Rush", "Time Management", Arcade,
-                "Juggle household jobs against the clock before everything piles up.",
-                null, null, null, "Sebastian Lague, \"Super Chore Man\""),
+                "A house of six stations where chores appear with a deadline. Walk to one and stand on it to do the work; every chore that runs out leaves a mess, and five messes end the day. Four scheduling policies can play it, and are measured against each other.",
+                "CR_ChoreRush",
+                new[] { "Click a station, or press 1 to 6: walk there and work",
+                        "P: let the scheduler play  ·  Space: new day after the end",
+                        "Right panel: pick the policy, measure all four over 12 days" },
+                "The top bar over a station is the time left, the white one the work done. Try the policies: going for the " +
+                "chore due soonest is the worst, because once there is more to do than time it walks to chores that are " +
+                "already lost. The shortest walk gets most done.",
+                "Sebastian Lague, \"Super Chore Man\""),
 
             new DemoInfo("04", "Blade Platformer", "2.5D Combat", Action,
                 "A 2.5D platformer with sword combat, dashes and enemies with simple patterns.",
