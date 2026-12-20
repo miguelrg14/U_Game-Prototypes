@@ -203,6 +203,14 @@ namespace Prototypes.Menu
                 "The checker in the panel plays every choice from every branch point on copies of the story and reports the " +
                 "endings it reaches and any label no path can reach. Being kind early changes which choices appear later.",
                 "The visual-novel genre"),
+            new DemoInfo("19", "Auto Battler", "Shop, Merge and Hex Fights", Rivals,
+                "Buy units from a pool shared with a rival, merge three copies into a star, field units whose traits add bonuses, then watch both boards fight on their own on a hex grid. A machine rival banks gold for interest and builds towards merges and traits.",
+                "AB_AutoBattler",
+                new[] { "Click a card: buy  ·  click a unit, then a hex or bench slot: move it  ·  S: sell",
+                        "D: reroll  ·  F: buy experience  ·  Space: fight  ·  P: autopilot  ·  Enter: new game" },
+                "Fighters pick the nearest enemy and walk a shortest free path to it; ties go to the weaker " +
+                "target, so focus fire appears without being asked for. Mana from hits and being hit turns into abilities.",
+                "The auto-battler genre"),
 
 
         };
