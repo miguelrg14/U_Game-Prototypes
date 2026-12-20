@@ -211,6 +211,14 @@ namespace Prototypes.Menu
                 "Fighters pick the nearest enemy and walk a shortest free path to it; ties go to the weaker " +
                 "target, so focus fire appears without being asked for. Mana from hits and being hit turns into abilities.",
                 "The auto-battler genre"),
+            new DemoInfo("20", "Grid Tactics", "Turn-Based Tactics · Threat-Aware AI", Rivals,
+                "Two small armies of knights, archers, mages, clerics and riders take turns on a random map of plains, forests, hills, a river and rocks. Ground costs movement and gives cover, a target that survives strikes back, and a machine side weighs every tile it could reach.",
+                "GT_GridTactics",
+                new[] { "Click a blue unit, then a tile to move or a target to walk up and act  ·  W: wait  ·  right click: take the move back",
+                        "Enter: end turn  ·  T: Red's reach  ·  P: autopilot  ·  N: new map" },
+                "Turn on the red overlay to see what the machine fears: every tile an enemy could hit next turn, darker where more " +
+                "damage can land. Hovering a target with a unit in hand shows the damage both ways before you commit.",
+                "The turn-based tactics genre"),
 
 
         };

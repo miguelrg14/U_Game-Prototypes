@@ -65,5 +65,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/19_AutoBattler/Scenes/AB_AutoBattler.unity
     guid: bfd0de6530c0ebb4ebe5cc80d04ab4e3
+  - enabled: 1
+    path: Assets/20_GridTactics/Scenes/GT_GridTactics.unity
+    guid: 761a2d9463cebf748aac1b193100a1a5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

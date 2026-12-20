@@ -31,6 +31,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 17 | Sliding tiles · solvability parity · IDA* with linear conflicts | Slide Puzzle | ✅ |
 | 18 | Visual novel base · own script language · path checker · save and load | Story Engine | ✅ |
 | 19 | Auto-battler · shared pool · merges into stars · traits · hex fights · machine rival | Auto Battler | ✅ |
+| 20 | Turn-based tactics · terrain cost and cover · counterattacks · threat-aware AI | Grid Tactics | ✅ |
 
 ## Earlier prototypes
 
@@ -66,6 +67,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Stepped layers of ivory tiles with coloured shapes, about half already taken, the blocked ones shaded](docs/media/16_tile_match.png) | ![A solved 4×4 sliding tray whose tiles blend from orange at the top to blue at the bottom, the search's move count in the panel](docs/media/17_slide_puzzle.png) |
 | **18 · Story Engine** | **19 · Auto Battler** |
 | ![Two characters on a harbour at dusk, one speaking in the text box, with the story checker's report in the panel](docs/media/18_story_engine.png) | ![Two small armies fighting on a hex board, with health and mana bars, the bench and the shop below and the active traits in the panel](docs/media/19_auto_battler.png) |
+| **20 · Grid Tactics** | |
+| ![Blue and red armies of knights, archers, mages, clerics and riders on a map with forests, hills, a river and rocks, Red's reach shaded in red](docs/media/20_grid_tactics.png) | |
 
 ## Highlights
 
@@ -88,6 +91,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Slide Puzzle (17).** The sliding tile puzzle from 3×3 to 5×5. Only half of all trays can be solved; inversion parity plus the gap's row tells which. IDA* with Manhattan distance plus linear conflicts finds shortest solutions; a test checks that the estimate never overshoots against the exact distances of all 181,440 3×3 trays from a breadth-first search, and the hardest ones come out at 31 moves. Weighting the estimate solves any 4×4 in milliseconds.
 - **Story Engine (18).** A visual novel base on a script language of its own: lines, narration, choices with conditions, labels, jumps, numbers and `{interpolation}`, plus stage commands for scenes and characters with moods. The parser reports every mistake with its line. Saves are one line of text. A checker plays every choice from every branch point on copies of the story and reports the endings reached and any label no path reaches; the sample story has 11 paths and 3 endings.
 - **Auto Battler (19).** Buy from a unit pool shared with a rival, merge three copies into a star, and field units whose traits add bonuses once two or four different ones are on the board. Fights run alone and without chance on a hex grid: each unit walks a shortest free path to the nearest enemy, ties go to the weaker one so focus fire appears by itself, and mana from hits turns into abilities. The machine rival banks gold for interest, buys copies for merges and units that finish a trait, and beats a random buyer at least 17 games in 20.
+- **Grid Tactics (20).** Two small armies take turns on a random map whose open tiles are always joined up. Movement comes from a Dijkstra search over ground costs, where enemies block and friends can be passed; forests and hills give cover, magic ignores half of armour, and a survivor strikes back if the attacker is within its range. The machine side tries every reachable tile and action, scoring damage, kills, counterattacks, cover and a threat map of the damage enemies could bring next turn, with caution that fades so two careful sides cannot stall. It beats random play on at least 11 maps in 12.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -113,6 +117,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.SlidePuzzle.Tests` | Swapping two tiles cannot be solved; parity holds under random moves; random trays are solvable; a click slides the whole line; a linear conflict adds two; the estimate never overshoots and the solver is shortest, against a breadth-first search of every 3×3 tray; the hardest 3×3 trays take 31; a 40-move 4×4 scramble solves in 40 or fewer; a weighted search solves a full 4×4 |
 | `Prototypes.StoryEngine.Tests` | Speakers and narration; choices jump to their label; conditions hide choices and steer jumps; the stage follows show, hide and scene; mistakes are reported with their line; save and load return to the same line; the sample story has three endings and no dead ends; the checker finds unreachable labels and missing ends |
 | `Prototypes.AutoBattler.Tests` | Hex distance matches neighbour steps; three copies merge where one stood on the board; nine chain into three stars; a full bench still takes the copy that merges; income with interest and streaks; shop odds by level and a pool that runs out; traits count different units; the board holds only as many units as the level; two stars beat one; fights are deterministic; the brain beats random buyers |
+| `Prototypes.GridTactics.Tests` | Terrain costs and blocking; enemies block and friends are passed but not stood on; damage with cover, magic and the minimum; counters only within range; archers shoot further from hills; acting applies the forecast and a kill has no counter; healing stops at full; moves follow turn, distance and once per turn; maps are joined up; the tactician takes a kill, beats random play and ends a mirror match in time |
 
 ## How to run
 
@@ -153,6 +158,7 @@ Project/                        Unity project
     17_SlidePuzzle/              Sliding tiles with an IDA* solver
     18_StoryEngine/              Visual novel base: script language, stage, checker
     19_AutoBattler/              Auto-battler: shop, merges, traits, hex combat, rival brain
+    20_GridTactics/              Turn-based tactics: terrain, ranges, counters, threat-aware AI
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
