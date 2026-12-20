@@ -187,6 +187,14 @@ namespace Prototypes.Menu
                 "Deals are made backwards: free pairs are taken out of the full stack at random and given the same kind, so that " +
                 "order always clears it. The tiles you take matter: three of a kind free and one buried is where deals are lost.",
                 "The tile-matching solitaire genre"),
+            new DemoInfo("17", "Slide Puzzle", "Shortest-Path Search", Table,
+                "Tiles and one gap on a tray of 3×3 to 5×5; slide them back into order. Each tile is coloured by where it belongs, so the solved tray is one smooth picture. A search finds the shortest way home.",
+                "SP_SlidePuzzle",
+                new[] { "Click a tile in line with the gap to slide the row  ·  arrows: push a tile into the gap",
+                        "Tab: solve from here  ·  P: autopilot  ·  Enter: new tray" },
+                "The panel shows the estimate the search trusts: distance home plus two for each pair of tiles that must pass " +
+                "each other. It never overshoots, so the first answer the search finds is a shortest one.",
+                "The sliding tile puzzle, a classic"),
 
 
         };

@@ -56,5 +56,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/16_TileMatch/Scenes/TM_TileMatch.unity
     guid: 27c8ddebd5e5e8840a4d78c2e9520a8a
+  - enabled: 1
+    path: Assets/17_SlidePuzzle/Scenes/SP_SlidePuzzle.unity
+    guid: 0a3d91ccc0ba9be4bb0ae2a5935ad31b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

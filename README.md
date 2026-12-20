@@ -28,6 +28,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 14 | Chess and checkers · every rule · perft · alpha-beta with quiescence | Board Games | ✅ |
 | 15 | Patience · exact undo · depth-first solver with safe moves | Solitaire | ✅ |
 | 16 | Stacked tile pairs · deals made backwards · solver with restarts | Tile Match | ✅ |
+| 17 | Sliding tiles · solvability parity · IDA* with linear conflicts | Slide Puzzle | ✅ |
 
 ## Earlier prototypes
 
@@ -59,8 +60,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Six rows of glass bricks with a gap broken through, two balls in play and a power-up falling towards the bat](docs/media/12_shatterwall.png) | ![A fox running across desert dunes at dusk towards a group of rocks](docs/media/13_dune_dash.png) |
 | **14 · Board Games** | **15 · Solitaire** |
 | ![A chess game between two searches late in the middlegame, the last move lit in yellow and the search's node count in the panel](docs/media/14_board_games.png) | ![A patience game halfway through, with long alternating-colour runs in the columns and four home piles started](docs/media/15_solitaire.png) |
-| **16 · Tile Match** | |
-| ![Stepped layers of ivory tiles with coloured shapes, about half already taken, the blocked ones shaded](docs/media/16_tile_match.png) | |
+| **16 · Tile Match** | **17 · Slide Puzzle** |
+| ![Stepped layers of ivory tiles with coloured shapes, about half already taken, the blocked ones shaded](docs/media/16_tile_match.png) | ![A solved 4×4 sliding tray whose tiles blend from orange at the top to blue at the bottom, the search's move count in the panel](docs/media/17_slide_puzzle.png) |
 
 ## Highlights
 
@@ -80,6 +81,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Board Games (14).** Chess with every rule, checked by perft against known positions (20, 400, 8,902 from the start; 48 and 2,039 from a tricky middlegame), and English checkers with forced, chained captures. Moves make new boards so the search never has to undo. The chess search is alpha-beta with a quiescence search over captures, so it never stops halfway through a trade; it thinks on a worker thread so the frame never stalls.
 - **Solitaire (15).** Seven-column patience where every move records what it changed, so it can be undone exactly. That lets a depth-first solver search hundreds of thousands of positions in place, with a hash set so no position is seen twice. Safe cards (the other colour's piles are at most one rank behind) go home as the only move, and runs move only to turn a card over or empty a column. It wins more than half of the draw-one deals in under a second, gives hints, and can play a deal out.
 - **Tile Match (16).** 160 tiles in four stepped layers; two free tiles of a kind go together. Deals are made backwards (free pairs taken out of the full stack at random and given one kind), so every deal can be cleared, and shuffling does the same with the tiles left. One long depth-first search got stuck under an early mistake and solved 8 deals in 10; short searches restarted with a little randomness and a Zobrist memory solve all of them in a fraction of a second.
+- **Slide Puzzle (17).** The sliding tile puzzle from 3×3 to 5×5. Only half of all trays can be solved; inversion parity plus the gap's row tells which. IDA* with Manhattan distance plus linear conflicts finds shortest solutions; a test checks that the estimate never overshoots against the exact distances of all 181,440 3×3 trays from a breadth-first search, and the hardest ones come out at 31 moves. Weighting the estimate solves any 4×4 in milliseconds.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -102,6 +104,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.BoardGames.Tests` | Perft of four known positions; FEN both ways; the quickest mate and a stalemate; castling needs a safe path; en passant; promotion; a pinned piece; draws by material and fifty moves; the search finds mate in one, takes a free queen and refuses a poisoned pawn; checkers opens with seven moves, forces a double jump, stops at the crown, and a side with no move loses; both searches beat random play |
 | `Prototypes.Solitaire.Tests` | The deal uses every card once; columns build down in alternating colours and homes up by suit; moving a run turns the card below; draw three and the stock comes back in order; 300 random moves undo exactly, hash by hash; the safe-card rule; the solver wins at least 12 of 20 deals and its lines really win |
 | `Prototypes.TileMatch.Tests` | 160 tiles, four of each kind; the free-tile rule; 20 deals clear in the order they were made; only free tiles of one kind match; undo restores the hash; shuffling keeps the kinds and the board clearable; the solver clears 10 deals of 10 and leaves the board as it was |
+| `Prototypes.SlidePuzzle.Tests` | Swapping two tiles cannot be solved; parity holds under random moves; random trays are solvable; a click slides the whole line; a linear conflict adds two; the estimate never overshoots and the solver is shortest, against a breadth-first search of every 3×3 tray; the hardest 3×3 trays take 31; a 40-move 4×4 scramble solves in 40 or fewer; a weighted search solves a full 4×4 |
 
 ## How to run
 
@@ -139,6 +142,7 @@ Project/                        Unity project
     14_BoardGames/               Chess and checkers against an alpha-beta search
     15_Solitaire/                Seven-column patience with a solver
     16_TileMatch/                Stacked tile pairs with clearable deals and a solver
+    17_SlidePuzzle/              Sliding tiles with an IDA* solver
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
