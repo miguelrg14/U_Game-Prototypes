@@ -63,7 +63,7 @@ estándar de cada juego (no pertenecen a nadie). Las piezas son figuras geométr
 
 - Perft de cuatro posiciones conocidas.
 - FEN de ida y vuelta.
-- Mate pastor rápido y ahogado.
+- El mate más rápido (mate del loco) y un ahogado.
 - El enroque necesita un camino seguro.
 - Al paso y promoción.
 - Clavada.

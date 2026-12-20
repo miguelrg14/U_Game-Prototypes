@@ -171,6 +171,14 @@ namespace Prototypes.Menu
                 "Raise the depth and watch the count of positions grow about tenfold for each half-move. The chess search goes on " +
                 "past its depth through captures only, so it never stops halfway through a trade and misjudges it.",
                 "Chess and draughts, played to their standard rules"),
+            new DemoInfo("15", "Solitaire", "Patience with a Solver", Table,
+                "Seven columns built down in alternating colours, four home piles built up by suit. Click a card and it goes where it fits. A solver searches the deal and can play it out, or give one hint.",
+                "SO_Solitaire",
+                new[] { "Click a card: it moves home or onto a column  ·  click the stock to draw",
+                        "Tab: hint  ·  Backspace: undo  ·  P: let the solver play  ·  Enter: new deal" },
+                "Every move can be taken back exactly, so the solver searches thousands of positions in place without copying the " +
+                "table. Turn on draw-three and see how many fewer deals it can win.",
+                "Seven-column patience, a public-domain card game"),
 
 
         };

@@ -50,5 +50,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/14_BoardGames/Scenes/BG_BoardGames.unity
     guid: ff461c8d877b22e428303b71409de8f1
+  - enabled: 1
+    path: Assets/15_Solitaire/Scenes/SO_Solitaire.unity
+    guid: 6b80f62974088164d81bb72b0d63e8b3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
