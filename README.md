@@ -25,6 +25,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 11 | Falling blocks · bag of seven · kicks · lock delay · weighted bot | Blockfall | ✅ |
 | 12 | Bat and ball · aim by contact point · swept collisions · power-ups | Shatterwall | ✅ |
 | 13 | Endless runner · held jumps · gaps set by time | Dune Dash | ✅ |
+| 14 | Chess and checkers · every rule · perft · alpha-beta with quiescence | Board Games | ✅ |
 
 ## Earlier prototypes
 
@@ -54,6 +55,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Rows of pink, blue and green beetles marching over four wax walls already chipped by shots, a cannon firing from below](docs/media/10_hive_siege.png) | ![A falling-block well with the next five shapes on the right, the bot's weights as sliders in the panel and two rows flashing as they clear](docs/media/11_blockfall.png) |
 | **12 · Shatterwall** | **13 · Dune Dash** |
 | ![Six rows of glass bricks with a gap broken through, two balls in play and a power-up falling towards the bat](docs/media/12_shatterwall.png) | ![A fox running across desert dunes at dusk towards a group of rocks](docs/media/13_dune_dash.png) |
+| **14 · Board Games** | |
+| ![A chess game between two searches late in the middlegame, the last move lit in yellow and the search's node count in the panel](docs/media/14_board_games.png) | |
 
 ## Highlights
 
@@ -70,6 +73,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Blockfall (11).** The falling-block puzzle with its own rules written from scratch: turns made by rotating each shape in its box, a bag of seven, a small table of kicks, half a second of lock delay with fifteen resets, hold, ghost and levels. A bot drops every turn and column on a copy of the board and weighs height, holes, bumpiness and rows, with the weights as sliders; it clears a hundred rows.
 - **Shatterwall (12).** Bat and ball: the contact point sets the angle out, from straight up to 60°. The ball's speed is exact, it moves in half-radius sub-steps and bounces off the side of least overlap, so it never tunnels. Tough and steel bricks, wide bat, slow ball and multiball. The bot folds the ball's path at the walls like a ray between mirrors to find where it lands.
 - **Dune Dash (13).** An endless runner: holding jump halves gravity while rising (2.06 m tap, 4.13 m held), ducking passes under the middle hawk. Gaps are set by time, never shorter than a full jump plus a reaction at the speed the fox will have, so it gets faster but never unfair. The bot runs a copy one second ahead and waits for the moment a duck or jump clears.
+- **Board Games (14).** Chess with every rule, checked by perft against known positions (20, 400, 8,902 from the start; 48 and 2,039 from a tricky middlegame), and English checkers with forced, chained captures. Moves make new boards so the search never has to undo. The chess search is alpha-beta with a quiescence search over captures, so it never stops halfway through a trade; it thinks on a worker thread so the frame never stalls.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -89,6 +93,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.Blockfall.Tests` | Every set of seven has each shape once; four turns come back and every turn is four cells in its box; a turn blocked by the wall is kicked out; full rows clear and the rows above fall; more rows at once score more, times the level; lock delay, its resets and their limit; hold once per piece; falling speeds up with the level; a stack to the top ends the game; the bot's features count right; the bot clears 100 rows |
 | `Prototypes.Shatterwall.Tests` | The contact point sets the angle; bounces keep the speed; the landing prediction folds at the walls; tough bricks take their hits and steel none; at full speed the ball never passes through a brick; a miss costs a life and serves again; the three power-ups; the bot clears the first two walls |
 | `Prototypes.DuneDash.Tests` | A held jump and a tap peak at their formulas; a full jump lasts its formula; down in the air lands sooner; ducking passes the middle hawk but not the low one, the high one passes over; no gap is shorter than the minimum and the speed climbs; a rock ends the run; nothing starts before the first jump; the bot runs three minutes with three seeds |
+| `Prototypes.BoardGames.Tests` | Perft of four known positions; FEN both ways; the quickest mate and a stalemate; castling needs a safe path; en passant; promotion; a pinned piece; draws by material and fifty moves; the search finds mate in one, takes a free queen and refuses a poisoned pawn; checkers opens with seven moves, forces a double jump, stops at the crown, and a side with no move loses; both searches beat random play |
 
 ## How to run
 
@@ -123,6 +128,7 @@ Project/                        Unity project
     11_Blockfall/                Falling-block puzzle with a weighted placement bot
     12_Shatterwall/              Bat and ball against three walls of bricks
     13_DuneDash/                 Endless desert runner with held jumps and ducks
+    14_BoardGames/               Chess and checkers against an alpha-beta search
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

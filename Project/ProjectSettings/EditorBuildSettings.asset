@@ -47,5 +47,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/13_DuneDash/Scenes/DR_DuneDash.unity
     guid: 02d1d5dda6f71a044abd5e53fdba8c34
+  - enabled: 1
+    path: Assets/14_BoardGames/Scenes/BG_BoardGames.unity
+    guid: ff461c8d877b22e428303b71409de8f1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

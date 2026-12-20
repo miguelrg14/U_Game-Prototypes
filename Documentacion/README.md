@@ -29,6 +29,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 11 ✅ | Bloques que caen | Género (lista de ideas) | Giros por rotación en caja, bolsa de siete, tabla de desplazamientos propia, bot con pesos ajustables |
 | 12 ✅ | Pala y bola | Género (lista de ideas) | Ángulo por punto de contacto, subpasos sin atravesar, predicción plegada en paredes |
 | 13 ✅ | Corredor infinito | Género (lista de ideas) | Salto mantenido, huecos por tiempo, bot que simula un segundo por delante |
+| 14 ✅ | Ajedrez y damas | Reglas estándar (lista de ideas) | Todas las reglas, perft, alfa-beta con búsqueda de quietud, IA en otro hilo |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -50,3 +51,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [11 · Bloques que caen](11_Blockfall.md)
 - [12 · Muro de cristal](12_Shatterwall.md)
 - [13 · Carrera en las dunas](13_DuneDash.md)
+- [14 · Juegos de tablero](14_BoardGames.md)

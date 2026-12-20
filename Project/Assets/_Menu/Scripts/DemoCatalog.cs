@@ -17,13 +17,15 @@ namespace Prototypes.Menu
         public const string Arcade = "Arcade";
         public const string Action = "Action";
         public const string Rivals = "Rivals";
+        public const string Table = "Table";
 
-        public static readonly string[] Categories = { Arcade, Action, Rivals };
+        public static readonly string[] Categories = { Arcade, Action, Rivals, Table };
 
         public static string CategoryBlurb(string category) => category switch
         {
             Arcade => "One rule, easy to learn, hard to put down",
             Action => "Movement and combat",
+            Table => "Board, card and puzzle games, with a machine opponent or helper",
             _ => "Against AI opponents: racing and strategy",
         };
 
@@ -31,6 +33,7 @@ namespace Prototypes.Menu
         {
             Arcade => new Color32(240, 186, 90, 255),
             Action => new Color32(235, 100, 90, 255),
+            Table => new Color32(140, 200, 130, 255),
             _ => new Color32(110, 170, 240, 255),
         };
 
@@ -160,6 +163,14 @@ namespace Prototypes.Menu
                 "Gaps are set by time, not distance: never shorter than a full jump plus a third of a second, at the speed you " +
                 "will have when you get there. So the game gets faster but never unfair.",
                 "The endless-runner genre"),
+            new DemoInfo("14", "Board Games", "Chess and Checkers AI", Table,
+                "Chess with every rule (castling, en passant, promotion, mate, stalemate, the fifty-move rule) and checkers with forced, chained captures, on one board. Play either side against an alpha-beta search, or let it play itself.",
+                "BG_BoardGames",
+                new[] { "Click a piece, then a lit square  ·  hold N for a knight promotion",
+                        "Tab: chess / checkers  ·  P: machine plays white  ·  Backspace: take back  ·  Enter: new game" },
+                "Raise the depth and watch the count of positions grow about tenfold for each half-move. The chess search goes on " +
+                "past its depth through captures only, so it never stops halfway through a trade and misjudges it.",
+                "Chess and draughts, played to their standard rules"),
 
 
         };
