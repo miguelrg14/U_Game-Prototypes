@@ -47,6 +47,9 @@ namespace Prototypes.Shared
         readonly Mesh mesh;
         readonly List<Vector3> vertices = new List<Vector3>();
         readonly List<Color32> colors = new List<Color32>();
+
+        /// <summary> Colours are given as seen (sRGB); in a linear project the vertex colour must be linear to look the same </summary>
+        static Color32 Vertex(Color c) => QualitySettings.activeColorSpace == ColorSpace.Linear ? (Color32)new Color(c.linear.r, c.linear.g, c.linear.b, c.a) : (Color32)c;
         readonly List<int> triangles = new List<int>();
         readonly List<int> lines = new List<int>();
 
@@ -81,8 +84,8 @@ namespace Prototypes.Shared
             int i = vertices.Count;
             vertices.Add(a);
             vertices.Add(b);
-            colors.Add(color);
-            colors.Add(color);
+            colors.Add(Vertex(color));
+            colors.Add(Vertex(color));
             lines.Add(i);
             lines.Add(i + 1);
         }
@@ -94,7 +97,7 @@ namespace Prototypes.Shared
             for (int i = 0; i < points.Count; i++)
             {
                 vertices.Add(points[i]);
-                colors.Add(color);
+                colors.Add(Vertex(color));
             }
             for (int i = 1; i < points.Count; i++)
             {
@@ -116,7 +119,7 @@ namespace Prototypes.Shared
             for (int i = 0; i < points.Count; i++)
             {
                 vertices.Add(points[i]);
-                colors.Add(new Color(color.r, color.g, color.b, color.a * (i + 1f) / points.Count));
+                colors.Add(Vertex(new Color(color.r, color.g, color.b, color.a * (i + 1f) / points.Count)));
             }
             for (int i = 1; i < points.Count; i++)
             {
@@ -132,7 +135,7 @@ namespace Prototypes.Shared
             {
                 float angle = i * Mathf.PI * 2f / segments;
                 vertices.Add(center + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle)) * radius);
-                colors.Add(color);
+                colors.Add(Vertex(color));
                 lines.Add(start + i);
                 lines.Add(start + (i + 1) % segments);
             }
@@ -156,15 +159,53 @@ namespace Prototypes.Shared
         {
             int start = vertices.Count;
             vertices.Add(center);
-            colors.Add(color);
+            colors.Add(Vertex(color));
             for (int i = 0; i < segments; i++)
             {
                 float angle = i * Mathf.PI * 2f / segments;
                 vertices.Add(center + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle)) * radius);
-                colors.Add(color);
+                colors.Add(Vertex(color));
                 triangles.Add(start);
                 triangles.Add(start + 1 + (i + 1) % segments);
                 triangles.Add(start + 1 + i);
+            }
+        }
+
+        /// <summary> Filled convex polygon (triangle fan from the first point); culling is off, so winding does not matter </summary>
+        public void ConvexPolygon(IReadOnlyList<Vector3> points, Color color)
+        {
+            if (points.Count < 3) return;
+            int start = vertices.Count;
+            for (int i = 0; i < points.Count; i++)
+            {
+                vertices.Add(points[i]);
+                colors.Add(Vertex(color));
+            }
+            for (int i = 1; i < points.Count - 1; i++)
+            {
+                triangles.Add(start);
+                triangles.Add(start + i);
+                triangles.Add(start + i + 1);
+            }
+        }
+
+        /// <summary>
+        ///     Filled polygon as a fan around <paramref name="center"/>: right for any shape every edge of which is
+        ///     visible from the centre (convex or star-shaped, like a squashed soft body)
+        /// </summary>
+        public void StarPolygon(Vector3 center, IReadOnlyList<Vector3> points, Color color)
+        {
+            if (points.Count < 3) return;
+            int start = vertices.Count;
+            vertices.Add(center);
+            colors.Add(Vertex(color));
+            for (int i = 0; i < points.Count; i++)
+            {
+                vertices.Add(points[i]);
+                colors.Add(Vertex(color));
+                triangles.Add(start);
+                triangles.Add(start + 1 + i);
+                triangles.Add(start + 1 + (i + 1) % points.Count);
             }
         }
 
@@ -175,7 +216,7 @@ namespace Prototypes.Shared
             vertices.Add(new Vector3(rect.xMin, rect.yMax, z));
             vertices.Add(new Vector3(rect.xMax, rect.yMax, z));
             vertices.Add(new Vector3(rect.xMax, rect.yMin, z));
-            for (int i = 0; i < 4; i++) colors.Add(color);
+            for (int i = 0; i < 4; i++) colors.Add(Vertex(color));
             triangles.Add(start); triangles.Add(start + 1); triangles.Add(start + 2);
             triangles.Add(start); triangles.Add(start + 2); triangles.Add(start + 3);
         }
@@ -191,7 +232,7 @@ namespace Prototypes.Shared
             vertices.Add(a + side);
             vertices.Add(b + side);
             vertices.Add(b - side);
-            for (int i = 0; i < 4; i++) colors.Add(color);
+            for (int i = 0; i < 4; i++) colors.Add(Vertex(color));
             triangles.Add(start); triangles.Add(start + 1); triangles.Add(start + 2);
             triangles.Add(start); triangles.Add(start + 2); triangles.Add(start + 3);
         }

@@ -12,13 +12,30 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 | # | Technique | Demo | Status |
 |---|-----------|------|--------|
-| 01 | Complete game loop | First game | Planned |
+| 01 | Complete game loop · difficulty ramp · bot playtest | First game | ✅ |
 | 02 | Spherical gravity | Tiny planet | Planned |
 | 03 | Time management | Chore rush | Planned |
 | 04 | 2.5D combat | Blade platformer | Planned |
 | 05 | Underwater movement | Deep dive | Planned |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
+
+## Screenshots
+
+| **01 · First game** | **01 · Title** |
+|---|---|
+| ![The dodge game 21 seconds in, played by the bot: blocks fall, redder when faster, and the difficulty chart has climbed to 76 %](docs/media/01_first_game.png) | ![The title screen with the best score and the settings panel](docs/media/01_first_game_title.png) |
+
+## Highlights
+
+- **First game (01).** A dodge-the-blocks game with every part of a finished game: title, play, game over, again, and a best score kept in player prefs behind an interface, so the tests use memory instead. The rules run on a fixed 1/120 s step from a seed, so one seed and one set of inputs always replay the same game. Difficulty eases in over about 45 s: blocks come more often (0.75 s to 0.16 s) and fall faster (5 to 13 m/s). Passing a block within 25 cm scores a near miss. A bot that weighs each spot on the floor by the blocks about to land there plays the game, and measures it: standing still lasts about 6 s, the bot about 37 s (median of 10 seeds, 27–46 s), and at full difficulty it always loses.
+- **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
+
+## Tests
+
+| Assembly | What it checks |
+|----------|----------------|
+| `Prototypes.FirstGame.Tests` | The same seed and inputs replay the same game, another seed does not; the spawn interval only falls and the fall speed only rises, to their limits; a block on the player ends the run, a block 10 cm aside is dodged and counted as a near miss, one far away is only dodged; the best score is saved, a worse run does not lower it, and a new game reads it back; standing still loses within 20 s, the bot lasts over four times longer, and even the bot loses before ten minutes |
 
 ## How to run
 
@@ -40,6 +57,7 @@ Project/                        Unity project
   Assets/
     _Menu/                      Main menu, demo catalog, help panel, navigation and editor setup
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
+    01_FirstGame/               Dodge: a whole game loop with a difficulty ramp and a playtesting bot
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```

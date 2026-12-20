@@ -35,8 +35,14 @@ namespace Prototypes.Menu
         public static readonly DemoInfo[] Demos =
         {
             new DemoInfo("01", "First Game", "Complete Game Loop", Arcade,
-                "A dodge-the-blocks game from start to finish: input, spawning, difficulty, score, menus and game over.",
-                null, null, null, "Sebastian Lague, \"Create a Game\" and \"Our First Game\" series"),
+                "A dodge-the-blocks game from start to finish: title, play, a difficulty ramp, scoring with near misses, a saved best score and game over. A bot plays it to measure how hard it is.",
+                "FG_FirstGame",
+                new[] { "A / D or arrows: move  ·  Space or click: start",
+                        "Right panel: let the bot play, measure 20 bot games, forget the best score" },
+                "Pass a block within a quarter of a metre for 15 points. Blocks come more often and fall faster for about a " +
+                "minute (the chart), then stay at full difficulty. The bot measures it: standing still loses within seconds, " +
+                "the bot lasts many times longer, and still loses in the end.",
+                "Sebastian Lague, \"Create a Game\" and \"Our First Game\" series"),
 
             new DemoInfo("02", "Tiny Planet", "Spherical Gravity", Arcade,
                 "A game on a planet small enough to walk around in seconds.",
