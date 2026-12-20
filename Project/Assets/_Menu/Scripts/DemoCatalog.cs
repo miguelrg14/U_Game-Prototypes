@@ -179,6 +179,14 @@ namespace Prototypes.Menu
                 "Every move can be taken back exactly, so the solver searches thousands of positions in place without copying the " +
                 "table. Turn on draw-three and see how many fewer deals it can win.",
                 "Seven-column patience, a public-domain card game"),
+            new DemoInfo("16", "Tile Match", "Stacked Pairs", Table,
+                "160 tiles in four stepped layers. Take two free tiles of the same kind together: free means nothing on top and the left or right side open. Every deal can be cleared, and a solver gives hints or plays it out.",
+                "TM_TileMatch",
+                new[] { "Click two free tiles of the same kind  ·  S: shuffle  ·  Backspace: undo",
+                        "Tab: hint  ·  P: let the solver play  ·  Enter: new deal" },
+                "Deals are made backwards: free pairs are taken out of the full stack at random and given the same kind, so that " +
+                "order always clears it. The tiles you take matter: three of a kind free and one buried is where deals are lost.",
+                "The tile-matching solitaire genre"),
 
 
         };

@@ -53,5 +53,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/15_Solitaire/Scenes/SO_Solitaire.unity
     guid: 6b80f62974088164d81bb72b0d63e8b3
+  - enabled: 1
+    path: Assets/16_TileMatch/Scenes/TM_TileMatch.unity
+    guid: 27c8ddebd5e5e8840a4d78c2e9520a8a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

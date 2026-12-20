@@ -31,6 +31,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 13 ✅ | Corredor infinito | Género (lista de ideas) | Salto mantenido, huecos por tiempo, bot que simula un segundo por delante |
 | 14 ✅ | Ajedrez y damas | Reglas estándar (lista de ideas) | Todas las reglas, perft, alfa-beta con búsqueda de quietud, IA en otro hilo |
 | 15 ✅ | Solitario de cartas | Juego de dominio público (lista de ideas) | Deshacer exacto, solucionador en profundidad con cartas seguras y hashes |
+| 16 ✅ | Parejas de fichas apiladas | Género (lista de ideas) | Repartos hechos al revés, barajado con solución, solucionador con reinicios |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -54,3 +55,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [13 · Carrera en las dunas](13_DuneDash.md)
 - [14 · Juegos de tablero](14_BoardGames.md)
 - [15 · Solitario](15_Solitaire.md)
+- [16 · Parejas de fichas](16_TileMatch.md)
