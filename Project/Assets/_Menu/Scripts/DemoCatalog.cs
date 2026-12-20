@@ -76,8 +76,14 @@ namespace Prototypes.Menu
                 "Sebastian Lague, \"Swordface 2.5D\""),
 
             new DemoInfo("05", "Deep Dive", "Underwater Movement", Action,
-                "An underwater arcade game where momentum and buoyancy are the challenge.",
-                null, null, null, "Sebastian Lague, \"Swordfish\""),
+                "Dive for pearls on a rolling seabed, deeper ones worth more. The diver has momentum and drag, a ballast to float or sink, a current along one band of depth, jellyfish that sting, and 40 seconds of air that only the surface refills.",
+                "DD_DeepDive",
+                new[] { "W A S D: swim  ·  Q / E: ballast down / up",
+                        "P: autopilot  ·  Space: dive again" },
+                "Let go of the keys: you glide and slow down, you do not stop. With neutral ballast you hold your depth. " +
+                "Drift into the band between 7 and 11 m and the current carries you, because drag pulls you toward the " +
+                "water's speed, not toward zero. Watch the air bar: deep pearls pay more, but you have to come back up.",
+                "Sebastian Lague, \"Swordfish\""),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

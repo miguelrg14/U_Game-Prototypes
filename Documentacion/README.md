@@ -20,7 +20,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 02 ✅ | Planeta diminuto | Ludum Dare 38 (`R20`) | Andar por círculos máximos con transporte paralelo, saltos con gravedad 1/r² (Verlet), cometas con aviso, bot |
 | 03 ✅ | Tareas contra reloj | Lague, *Super-Chore-Man* (`R39`) | Casa propia, caminos BFS, cuatro políticas de planificación medidas |
 | 04 ✅ | Plataformas 2.5D con espada | Lague, *Swordface2_5D* (`R40`) | Controlador por tiles, coyote time, ataque por fases, tres enemigos, recorrido generado y comprobado por un bot |
-| 05 | Arcade submarino | Lague, *Swordfish* (`R41`) | Flotabilidad e inercia |
+| 05 ✅ | Arcade submarino | Lague, *Swordfish* (`R41`) | Arrastre k·v + c·v² contra el agua, lastre, corriente, aire limitado, bot que vuelve a respirar |
 
 > Juegos propios: solo se toma la idea de partida, nunca arte, niveles ni nombres de los originales.
 
@@ -30,3 +30,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [02 · Planeta diminuto](02_TinyPlanet.md)
 - [03 · Tareas contra reloj](03_ChoreRush.md)
 - [04 · Plataformas con espada](04_BladePlatformer.md)
+- [05 · Arcade submarino](05_DeepDive.md)
