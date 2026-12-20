@@ -20,12 +20,11 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 ## Earlier prototypes
 
-Games I made before this project, kept here so every prototype is in one place:
+Games I made before this project, in their own repository:
 
-| # | Prototype | What it shows | Where |
-|---|-----------|---------------|-------|
-| 06 | Battle Paperplanes | 3D space shooter made at ESNE: a paper plane against waves of enemy ships that fire back | [`Prototypes/06_Battle-Paperplanes`](Prototypes/06_Battle-Paperplanes), as it was made; a rewrite is planned |
-| — | Unity Lab: Racing and RTS | WheelCollider cars with AI drivers and online races against a .NET 8 server; an RTS with box selection, state machines, a vision matrix and an AI commander | Its own repository, [Unity-Lab](https://github.com/miguelrg14/Unity-Lab) ([play it](https://miguelrg14.github.io/Unity-Lab/)) |
+| Prototype | What it shows | Where |
+|-----------|---------------|-------|
+| Unity Lab: Racing and RTS | WheelCollider cars with AI drivers and online races against a .NET 8 server; an RTS with box selection, state machines, a vision matrix and an AI commander | Its own repository, [Unity-Lab](https://github.com/miguelrg14/Unity-Lab) ([play it](https://miguelrg14.github.io/Unity-Lab/)) |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -83,8 +82,6 @@ Project/                        Unity project
     03_ChoreRush/               Chores against the clock, and four scheduling policies measured
     04_BladePlatformer/          2.5D course with a sword, a dash and three kinds of enemy
     05_DeepDive/                 Dive for pearls with momentum, drag, ballast, a current and limited air
-Prototypes/
-    06_Battle-Paperplanes/      The original paper plane shooter, a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```
