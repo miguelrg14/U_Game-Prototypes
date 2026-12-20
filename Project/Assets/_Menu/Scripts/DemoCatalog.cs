@@ -195,6 +195,14 @@ namespace Prototypes.Menu
                 "The panel shows the estimate the search trusts: distance home plus two for each pair of tiles that must pass " +
                 "each other. It never overshoots, so the first answer the search finds is a shortest one.",
                 "The sliding tile puzzle, a classic"),
+            new DemoInfo("18", "Story Engine", "Visual Novel Base", Table,
+                "A short branching story told on a stage of characters whose faces change with their mood. It runs on a small script language of its own, with choices, numbers, conditions, a backlog, auto and skip modes, and save and load.",
+                "SE_StoryEngine",
+                new[] { "Space or click: next line  ·  1–3: choose  ·  A: auto  ·  hold Ctrl: skip read lines",
+                        "L: backlog  ·  F5 save  ·  F9 load  ·  R: begin again" },
+                "The checker in the panel plays every choice from every branch point on copies of the story and reports the " +
+                "endings it reaches and any label no path can reach. Being kind early changes which choices appear later.",
+                "The visual-novel genre"),
 
 
         };

@@ -29,6 +29,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 15 | Patience · exact undo · depth-first solver with safe moves | Solitaire | ✅ |
 | 16 | Stacked tile pairs · deals made backwards · solver with restarts | Tile Match | ✅ |
 | 17 | Sliding tiles · solvability parity · IDA* with linear conflicts | Slide Puzzle | ✅ |
+| 18 | Visual novel base · own script language · path checker · save and load | Story Engine | ✅ |
 
 ## Earlier prototypes
 
@@ -62,6 +63,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A chess game between two searches late in the middlegame, the last move lit in yellow and the search's node count in the panel](docs/media/14_board_games.png) | ![A patience game halfway through, with long alternating-colour runs in the columns and four home piles started](docs/media/15_solitaire.png) |
 | **16 · Tile Match** | **17 · Slide Puzzle** |
 | ![Stepped layers of ivory tiles with coloured shapes, about half already taken, the blocked ones shaded](docs/media/16_tile_match.png) | ![A solved 4×4 sliding tray whose tiles blend from orange at the top to blue at the bottom, the search's move count in the panel](docs/media/17_slide_puzzle.png) |
+| **18 · Story Engine** | |
+| ![Two characters on a harbour at dusk, one speaking in the text box, with the story checker's report in the panel](docs/media/18_story_engine.png) | |
 
 ## Highlights
 
@@ -82,6 +85,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Solitaire (15).** Seven-column patience where every move records what it changed, so it can be undone exactly. That lets a depth-first solver search hundreds of thousands of positions in place, with a hash set so no position is seen twice. Safe cards (the other colour's piles are at most one rank behind) go home as the only move, and runs move only to turn a card over or empty a column. It wins more than half of the draw-one deals in under a second, gives hints, and can play a deal out.
 - **Tile Match (16).** 160 tiles in four stepped layers; two free tiles of a kind go together. Deals are made backwards (free pairs taken out of the full stack at random and given one kind), so every deal can be cleared, and shuffling does the same with the tiles left. One long depth-first search got stuck under an early mistake and solved 8 deals in 10; short searches restarted with a little randomness and a Zobrist memory solve all of them in a fraction of a second.
 - **Slide Puzzle (17).** The sliding tile puzzle from 3×3 to 5×5. Only half of all trays can be solved; inversion parity plus the gap's row tells which. IDA* with Manhattan distance plus linear conflicts finds shortest solutions; a test checks that the estimate never overshoots against the exact distances of all 181,440 3×3 trays from a breadth-first search, and the hardest ones come out at 31 moves. Weighting the estimate solves any 4×4 in milliseconds.
+- **Story Engine (18).** A visual novel base on a script language of its own: lines, narration, choices with conditions, labels, jumps, numbers and `{interpolation}`, plus stage commands for scenes and characters with moods. The parser reports every mistake with its line. Saves are one line of text. A checker plays every choice from every branch point on copies of the story and reports the endings reached and any label no path reaches; the sample story has 11 paths and 3 endings.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -105,6 +109,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.Solitaire.Tests` | The deal uses every card once; columns build down in alternating colours and homes up by suit; moving a run turns the card below; draw three and the stock comes back in order; 300 random moves undo exactly, hash by hash; the safe-card rule; the solver wins at least 12 of 20 deals and its lines really win |
 | `Prototypes.TileMatch.Tests` | 160 tiles, four of each kind; the free-tile rule; 20 deals clear in the order they were made; only free tiles of one kind match; undo restores the hash; shuffling keeps the kinds and the board clearable; the solver clears 10 deals of 10 and leaves the board as it was |
 | `Prototypes.SlidePuzzle.Tests` | Swapping two tiles cannot be solved; parity holds under random moves; random trays are solvable; a click slides the whole line; a linear conflict adds two; the estimate never overshoots and the solver is shortest, against a breadth-first search of every 3×3 tray; the hardest 3×3 trays take 31; a 40-move 4×4 scramble solves in 40 or fewer; a weighted search solves a full 4×4 |
+| `Prototypes.StoryEngine.Tests` | Speakers and narration; choices jump to their label; conditions hide choices and steer jumps; the stage follows show, hide and scene; mistakes are reported with their line; save and load return to the same line; the sample story has three endings and no dead ends; the checker finds unreachable labels and missing ends |
 
 ## How to run
 
@@ -143,6 +148,7 @@ Project/                        Unity project
     15_Solitaire/                Seven-column patience with a solver
     16_TileMatch/                Stacked tile pairs with clearable deals and a solver
     17_SlidePuzzle/              Sliding tiles with an IDA* solver
+    18_StoryEngine/              Visual novel base: script language, stage, checker
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

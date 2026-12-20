@@ -59,5 +59,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/17_SlidePuzzle/Scenes/SP_SlidePuzzle.unity
     guid: 0a3d91ccc0ba9be4bb0ae2a5935ad31b
+  - enabled: 1
+    path: Assets/18_StoryEngine/Scenes/SE_StoryEngine.unity
+    guid: d25ac599ebebcd54c80ebb59048dc83a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
