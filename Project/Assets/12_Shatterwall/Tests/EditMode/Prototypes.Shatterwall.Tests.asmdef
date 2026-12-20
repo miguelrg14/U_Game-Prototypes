@@ -1,0 +1,25 @@
+{
+    "name": "Prototypes.Shatterwall.Tests",
+    "rootNamespace": "Prototypes.Shatterwall.Tests",
+    "references": [
+        "Prototypes.Shared",
+        "Prototypes.Shatterwall",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

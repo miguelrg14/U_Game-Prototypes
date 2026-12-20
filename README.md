@@ -20,6 +20,11 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 06 | Wave spawner · closed-form flight paths · dodging bot | Paperplanes | ✅ |
 | 07 | Grip limit · racing line · braking points · AI drivers | Racing | ✅ |
 | 08 | RTS: harvesting queue · vision matrix · unit state machines · AI commander | Skirmish | ✅ |
+| 09 | One-button flight · tree search over flap patterns | Updraft | ✅ |
+| 10 | Fixed shooter · march that speeds up · crumbling walls | Hive Siege | ✅ |
+| 11 | Falling blocks · bag of seven · kicks · lock delay · weighted bot | Blockfall | ✅ |
+| 12 | Bat and ball · aim by contact point · swept collisions · power-ups | Shatterwall | ✅ |
+| 13 | Endless runner · held jumps · gaps set by time | Dune Dash | ✅ |
 
 ## Earlier prototypes
 
@@ -43,8 +48,12 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A blue figure with a sword jumping over a strip of red spikes on a green ledge, a charger waiting ahead, towers in the background](docs/media/04_blade_platformer.png) | ![A diver gliding over a rolling seabed with pearls and pink jellyfish, a trail of bubbles behind and the air bar at the top](docs/media/05_deep_dive.png) |
 | **06 · Paperplanes** | **07 · Racing** |
 | ![A white paper plane at the bottom of a desk page firing up at dark enemy planes in wave 3, two of them exploding in orange bursts](docs/media/06_paperplanes.png) | ![Four cars through an S-bend on a red and white kerbed track, skid marks where they reached the grip limit, standings and sideways load in the panel](docs/media/07_racing.png) |
-| **08 · Skirmish** | |
-| ![Blue artillery shelling the red base from range while blue workers mine crystals at home; the enemy commander's plan reads defending the base](docs/media/08_skirmish.png) | |
+| **08 · Skirmish** | **09 · Updraft** |
+| ![Blue artillery shelling the red base from range while blue workers mine crystals at home; the enemy commander's plan reads defending the base](docs/media/08_skirmish.png) | ![A red paper lantern rising through a gap between bamboo stalks at dusk, with an orange vent below another gap](docs/media/09_updraft.png) |
+| **10 · Hive Siege** | **11 · Blockfall** |
+| ![Rows of pink, blue and green beetles marching over four wax walls already chipped by shots, a cannon firing from below](docs/media/10_hive_siege.png) | ![A falling-block well with the next five shapes on the right, the bot's weights as sliders in the panel and two rows flashing as they clear](docs/media/11_blockfall.png) |
+| **12 · Shatterwall** | **13 · Dune Dash** |
+| ![Six rows of glass bricks with a gap broken through, two balls in play and a power-up falling towards the bat](docs/media/12_shatterwall.png) | ![A fox running across desert dunes at dusk towards a group of rocks](docs/media/13_dune_dash.png) |
 
 ## Highlights
 
@@ -56,6 +65,11 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Paperplanes (06).** A vertical shooter over a desk. A spawner works through six waves as a small state machine: it counts down, sends the planes one at a time, then waits until each one is shot down or gone. Gliders fly straight, weavers swing on a sine, and bombers drop to a patrol line, take six hits and aim at the player. Every flight path is a closed-form function of its age, so nothing drifts. Three lives, 1.6 s of safety after a hit. A bot follows each of eleven moves for half a second against every shot and path, takes the safest, and wins with every seed tested.
 - **Racing (07).** Top-down cars on a Catmull-Rom circuit: a bicycle model with a grip limit of 13 m/s² (1.33 g). Past it the car runs wide instead of turning tighter. Top speed, 31.1 m/s, is where the engine meets rolling and air drag. Lap distance is unwrapped into one continuous number, so only driving forward counts. The AI drivers aim a little ahead on their lane and brake for the tightest corner within 120 m with v ≤ √(v_corner² + 2·a·d). Five whiskers steer them away from grass and cars, and the more skilled driver wins.
 - **Skirmish (08).** A small RTS on an 80 × 50 m map: workers carry crystals home, two at a time per crystal with a first-come queue for the rest; soldiers fight hand to hand; artillery shells from 3.5 to 10 m with splash and backs off when too close. A vision matrix measures each pair of enemies once for both sides and reports who comes into and goes out of sight. Units run small state machines on their orders, and an AI commander builds an economy, then an army, and attacks when it is big enough, defending when the enemy comes near. Box selection, right-click orders, and an autopilot that plays your side.
+- **Updraft (09).** One-button flight: each tap sets the upward speed instead of adding to it, so a flap always rises v² / 2g (1.08 m). The world speeds up and the gaps tighten with every gate, but each gap is within reach of the last. Warm vents below some gaps take over half the weight off, so the tapping rhythm has to change. A bot searches the tree of tap / no tap over the next nine slices, flying each branch on a copy of the game and cutting it where it crashes.
+- **Hive Siege (10).** A fixed shooter: a swarm of 55 beetles steps sideways, drops at each wall, and waits in proportion to how many are left, so the last one runs eleven times faster than the full swarm. One shot in the air at a time, wax walls that lose a cell per hit, and a queen worth more on the right shot count. The bot leads its shots by the steps the swarm will take while the shot flies.
+- **Blockfall (11).** The falling-block puzzle with its own rules written from scratch: turns made by rotating each shape in its box, a bag of seven, a small table of kicks, half a second of lock delay with fifteen resets, hold, ghost and levels. A bot drops every turn and column on a copy of the board and weighs height, holes, bumpiness and rows, with the weights as sliders; it clears a hundred rows.
+- **Shatterwall (12).** Bat and ball: the contact point sets the angle out, from straight up to 60°. The ball's speed is exact, it moves in half-radius sub-steps and bounces off the side of least overlap, so it never tunnels. Tough and steel bricks, wide bat, slow ball and multiball. The bot folds the ball's path at the walls like a ray between mirrors to find where it lands.
+- **Dune Dash (13).** An endless runner: holding jump halves gravity while rising (2.06 m tap, 4.13 m held), ducking passes under the middle hawk. Gaps are set by time, never shorter than a full jump plus a reaction at the speed the fox will have, so it gets faster but never unfair. The bot runs a copy one second ahead and waits for the moment a duck or jump clears.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -70,6 +84,11 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.Paperplanes.Tests` | The spawner sends exactly each wave's planes and waits for them all; a shot downs a glider for 100 points, a bomber takes six; a hit costs a life and gives a moment of safety, three end the game; enemy fire stays within its interval; one seed replays the same game; the bot wins with three seeds |
 | `Prototypes.Racing.Tests` | The circuit is closed and projection gives back the distance (0.3 m) and the offset; full throttle settles at the computed top speed; steering never asks more than the grip and a faster car turns a wider circle; brakes stop in v/a without reversing; only driving forward counts towards a lap; standings put the car furthest round first; nothing moves during the countdown; four AI drivers finish without running off and the more skilled one wins |
 | `Prototypes.Skirmish.Tests` | The selection box picks own units inside, dragged any way, never the base; the vision matrix reports enemies coming and going by each observer's range and skips far pairs; harvest spots keep first-come order; three workers carry crystals home with none lost or made up, one waiting its turn; training costs and takes its time; an idle soldier fights what comes into sight and ignores what does not; artillery backs off up close and fires from range; the commander beats an idle opponent, and two commanders finish a game |
+| `Prototypes.Updraft.Tests` | Nothing moves before the first tap; a flap rises v² / 2g; the floor crashes and the sky does not; flying through the gap scores, touching a stalk crashes; a vent slows the fall by exactly its lift; gaps tighten but every step between centres is reachable; one seed makes the same gates; the bot flies 40 gates with three seeds |
+| `Prototypes.HiveSiege.Tests` | The march speeds up as the swarm thins; the swarm drops and turns at the wall without leaving the field; one shot at a time; a shot kills the lowest beetle of its column and scores; walls lose one cell per hit; three spores end the game and the swarm wins on reaching the ground; the queen's worth follows the shot count; the bot clears two waves with three seeds |
+| `Prototypes.Blockfall.Tests` | Every set of seven has each shape once; four turns come back and every turn is four cells in its box; a turn blocked by the wall is kicked out; full rows clear and the rows above fall; more rows at once score more, times the level; lock delay, its resets and their limit; hold once per piece; falling speeds up with the level; a stack to the top ends the game; the bot's features count right; the bot clears 100 rows |
+| `Prototypes.Shatterwall.Tests` | The contact point sets the angle; bounces keep the speed; the landing prediction folds at the walls; tough bricks take their hits and steel none; at full speed the ball never passes through a brick; a miss costs a life and serves again; the three power-ups; the bot clears the first two walls |
+| `Prototypes.DuneDash.Tests` | A held jump and a tap peak at their formulas; a full jump lasts its formula; down in the air lands sooner; ducking passes the middle hawk but not the low one, the high one passes over; no gap is shorter than the minimum and the speed climbs; a rock ends the run; nothing starts before the first jump; the bot runs three minutes with three seeds |
 
 ## How to run
 
@@ -99,6 +118,11 @@ Project/                        Unity project
     06_Paperplanes/              Vertical shooter: six waves of enemy planes that fire back
     07_Racing/                   Top-down race with grip-limited cars and AI drivers
     08_Skirmish/                 Small RTS: harvest, train, fight an AI commander
+    09_Updraft/                  One-button flight through bamboo gaps, with a tree-search bot
+    10_HiveSiege/                Fixed shooter: a marching swarm, crumbling walls, a queen
+    11_Blockfall/                Falling-block puzzle with a weighted placement bot
+    12_Shatterwall/              Bat and ball against three walls of bricks
+    13_DuneDash/                 Endless desert runner with held jumps and ducks
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

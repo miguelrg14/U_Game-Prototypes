@@ -32,5 +32,20 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/08_Skirmish/Scenes/SK_Skirmish.unity
     guid: 0678040dc2614454ab11002718e203e6
+  - enabled: 1
+    path: Assets/09_Updraft/Scenes/UD_Updraft.unity
+    guid: 660b5976d0588ed4cb2852b6ac390727
+  - enabled: 1
+    path: Assets/10_HiveSiege/Scenes/HS_HiveSiege.unity
+    guid: e3689859e1d1c654582511fbe4252ea3
+  - enabled: 1
+    path: Assets/11_Blockfall/Scenes/BF_Blockfall.unity
+    guid: cc27b6d3be5244a459d0ae6f35e65fa2
+  - enabled: 1
+    path: Assets/12_Shatterwall/Scenes/SW_Shatterwall.unity
+    guid: 11de3d735a32c3b43a91e496ee4bae59
+  - enabled: 1
+    path: Assets/13_DuneDash/Scenes/DR_DuneDash.unity
+    guid: 02d1d5dda6f71a044abd5e53fdba8c34
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

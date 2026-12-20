@@ -116,6 +116,52 @@ namespace Prototypes.Menu
                 "waits in a queue. The enemy attacks once its army is big enough, and needs a bigger one each time.",
                 "My own Unity Lab RTS prototype, rebuilt"),
 
+            new DemoInfo("09", "Updraft", "One-Button Flight", Arcade,
+                "A paper lantern through gaps in bamboo, one tap at a time. Each tap sets the upward speed, gravity does the rest. The world speeds up and the gaps tighten with every gate, warm vents below some gaps make it fall slower, and a bot plans by searching every pattern of taps over the next second.",
+                "UD_Updraft",
+                new[] { "Space, W or click: rise",
+                        "P: autopilot  ·  Enter: fly again" },
+                "A tap always rises the same height, v² / 2g, because it sets the speed instead of adding to it. Over a vent the " +
+                "lantern falls slower, so the rhythm that worked a moment ago now carries you into the top stalk.",
+                "The one-button flying genre"),
+
+            new DemoInfo("10", "Hive Siege", "Fixed Shooter", Arcade,
+                "A swarm of beetles marches side to side, drops a row at each wall and speeds up as it thins. Shoot it down one shot at a time from behind wax walls that crumble cell by cell, before it reaches the ground. A queen crosses the top now and then.",
+                "HS_HiveSiege",
+                new[] { "A / D or arrows: move  ·  Space or click: fire",
+                        "P: autopilot  ·  Enter: play again" },
+                "The march waits in proportion to the beetles left: the last one runs eleven times faster than the whole swarm. " +
+                "Only one shot can be in the air, so a miss costs time. The bot fires where a beetle will be, not where it is.",
+                "The fixed-screen shooter genre"),
+
+            new DemoInfo("11", "Blockfall", "Falling-Block Puzzle", Arcade,
+                "Shapes of four cells fall into a well ten wide. Turn them, slide them, hold one for later, and fill rows to clear them; more rows at once score more. Shapes come in shuffled sets of seven, a blocked turn tries small shifts, and a resting piece waits half a second before it locks.",
+                "BF_Blockfall",
+                new[] { "← → move  ·  ↑ or X turn  ·  Z turn back  ·  ↓ soft drop  ·  Space hard drop  ·  C hold",
+                        "P: autopilot  ·  Enter: play again" },
+                "Turn on the autopilot and move the weight sliders: with holes at zero it buries cells under its own blocks; with " +
+                "rows cleared high it chases lines and stacks dangerously.",
+                "The falling-block puzzle genre"),
+
+            new DemoInfo("12", "Shatterwall", "Bat and Ball", Arcade,
+                "A ball, a bat and three walls of glass bricks. Where the ball meets the bat sets the angle it leaves at, so you aim with the bat. Some bricks take more hits, steel ones none, and some drop a wider bat, a slower ball or two more balls.",
+                "SW_Shatterwall",
+                new[] { "Mouse or A / D: move the bat  ·  Space or click: serve",
+                        "P: autopilot  ·  Enter: play again" },
+                "Catch the ball near an end of the bat to send it off at a steep angle into a gap. The ball moves in small steps and " +
+                "bounces off the side of a brick it overlaps least, so even at full speed it never slips through.",
+                "The bat-and-ball genre"),
+
+            new DemoInfo("13", "Dune Dash", "Endless Runner", Arcade,
+                "A fox runs across the desert faster and faster. Jump rocks (hold for higher), duck the hawk at head height, and run under the high one. Day turns to night as the distance grows.",
+                "DR_DuneDash",
+                new[] { "Space, ↑ or click: jump (hold for higher)  ·  ↓ or S: duck, or drop fast in the air",
+                        "P: autopilot  ·  Enter: run again" },
+                "Gaps are set by time, not distance: never shorter than a full jump plus a third of a second, at the speed you " +
+                "will have when you get there. So the game gets faster but never unfair.",
+                "The endless-runner genre"),
+
+
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

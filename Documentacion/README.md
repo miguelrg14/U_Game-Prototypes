@@ -24,8 +24,14 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 06 ✅ | Aviones de papel | Mi *Battle Paperplanes* (ESNE) | Generador de oleadas como máquina de estados, trayectorias cerradas, bot que esquiva mirando medio segundo adelante |
 | 07 ✅ | Carreras | Mi prototipo de carreras de *Unity-Lab* | Límite de agarre medido, progreso desenvuelto, IA que frena con √(v² + 2ad) y bigotes |
 | 08 ✅ | Escaramuza RTS | Mi RTS de *Unity-Lab* | Cola de cosecha, matriz de visión con eventos, máquinas de estados por orden, comandante de IA |
+| 09 ✅ | Vuelo de un botón | Género (lista de ideas) | Pulsación que fija la velocidad, huecos alcanzables, respiraderos, bot con búsqueda en árbol |
+| 10 ✅ | Shooter de pantalla fija | Género (lista de ideas) | Marcha proporcional a los que quedan, muros por celdas, bot que anticipa el tiro |
+| 11 ✅ | Bloques que caen | Género (lista de ideas) | Giros por rotación en caja, bolsa de siete, tabla de desplazamientos propia, bot con pesos ajustables |
+| 12 ✅ | Pala y bola | Género (lista de ideas) | Ángulo por punto de contacto, subpasos sin atravesar, predicción plegada en paredes |
+| 13 ✅ | Corredor infinito | Género (lista de ideas) | Salto mantenido, huecos por tiempo, bot que simula un segundo por delante |
 
-> En 06–08 la idea de partida es mía; la demo se reescribe desde cero igual que las demás.
+> En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
+> nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
 >
 > Juegos propios: solo se toma la idea de partida, nunca arte, niveles ni nombres de los originales.
 
@@ -39,3 +45,8 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [06 · Aviones de papel](06_Paperplanes.md)
 - [07 · Carreras](07_Racing.md)
 - [08 · Escaramuza](08_Skirmish.md)
+- [09 · Corriente ascendente](09_Updraft.md)
+- [10 · Asedio de la colmena](10_HiveSiege.md)
+- [11 · Bloques que caen](11_Blockfall.md)
+- [12 · Muro de cristal](12_Shatterwall.md)
+- [13 · Carrera en las dunas](13_DuneDash.md)
