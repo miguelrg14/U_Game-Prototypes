@@ -66,8 +66,14 @@ namespace Prototypes.Menu
                 "Sebastian Lague, \"Super Chore Man\""),
 
             new DemoInfo("04", "Blade Platformer", "2.5D Combat", Action,
-                "A 2.5D platformer with sword combat, dashes and enemies with simple patterns.",
-                null, null, null, "Sebastian Lague, \"Swordface 2.5D\""),
+                "A short 2.5D course: run, jump with coyote time and a buffer, dash once in the air, and cut through a patrolling walker, a charger that winds up before it rushes, and a hopper. The swing has wind-up, hit and recovery frames.",
+                "BP_BladePlatformer",
+                new[] { "A / D: run  ·  Space or W: jump (hold for height)  ·  Shift or K: dash  ·  J or click: sword",
+                        "R: restart  ·  P: autopilot" },
+                "Let go of jump early for a short hop. Jump a moment after running off a ledge: it still works. The charger " +
+                "shakes before it rushes: that is your cue to dash through it (a dash cannot be hurt) or jump. A hit freezes " +
+                "the game for a few frames so it lands.",
+                "Sebastian Lague, \"Swordface 2.5D\""),
 
             new DemoInfo("05", "Deep Dive", "Underwater Movement", Action,
                 "An underwater arcade game where momentum and buoyancy are the challenge.",
