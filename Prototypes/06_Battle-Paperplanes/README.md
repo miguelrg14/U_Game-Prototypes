@@ -4,9 +4,8 @@ A 3D space shooter made at ESNE (2nd year): you fly a paper plane through a desk
 staplers, erasers and pencils, shoot down waves of enemy ships and win at 15 kills. Three lives,
 enemies that fire back at random intervals, a wave spawner, a start menu, and win and game over screens.
 
-This folder keeps the prototype **as it was made**, as a separate Unity project (6000.7.0f1, built-in
-input manager). It is not part of the main `Project/` yet; a rewrite with the shared framework of this
-repository, tests and its own improvements is planned.
+This folder keeps the practice prototype **as it was made**, as a separate Unity project (6000.7.0f1, built-in
+input manager). The full game, rebuilt from zero as a Star Fox-style rail shooter, is a separate project.
 
 ```
 Project/      Unity project (scenes: MenuInicial, Game, Win, Game Over)
