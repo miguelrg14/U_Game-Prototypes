@@ -17,7 +17,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | # | Demo | Referencia | Qué aporto yo |
 |---|------|------------|---------------|
 | 01 ✅ | Primer juego completo | Lague, *Create-a-Game* (`R09`), *Our-First-Game* (`R26`) | Bucle completo con semilla repetible, récord guardado, cuasi-fallos, un bot que mide la dificultad |
-| 02 | Planeta diminuto | Ludum Dare 38 (`R20`) | Gravedad esférica propia |
+| 02 ✅ | Planeta diminuto | Ludum Dare 38 (`R20`) | Andar por círculos máximos con transporte paralelo, saltos con gravedad 1/r² (Verlet), cometas con aviso, bot |
 | 03 | Tareas contra reloj | Lague, *Super-Chore-Man* (`R39`) | Diseño propio de niveles |
 | 04 | Plataformas 2.5D con espada | Lague, *Swordface2_5D* (`R40`) | Combate y enemigos propios |
 | 05 | Arcade submarino | Lague, *Swordfish* (`R41`) | Flotabilidad e inercia |
@@ -27,3 +27,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 ## Demos
 
 - [01 · Primer juego completo](01_FirstGame.md)
+- [02 · Planeta diminuto](02_TinyPlanet.md)

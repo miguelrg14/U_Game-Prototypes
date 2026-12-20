@@ -45,8 +45,14 @@ namespace Prototypes.Menu
                 "Sebastian Lague, \"Create a Game\" and \"Our First Game\" series"),
 
             new DemoInfo("02", "Tiny Planet", "Spherical Gravity", Arcade,
-                "A game on a planet small enough to walk around in seconds.",
-                null, null, null, "Ludum Dare 38 theme, \"A Small World\""),
+                "A planet 6 m across: gravity points at its centre and weakens as 1 / r², walking straight goes round a great circle, comets mark where they will land. Take crystals, keep out from under the comets, three lives.",
+                "TP_TinyPlanet",
+                new[] { "W / S: walk  ·  A / D: turn  ·  Space: jump (and play again)",
+                        "P: autopilot  ·  Right panel: jump speed, new game" },
+                "Walk straight ahead and you come back to where you started in under 8 s, still facing the same way. A red mark " +
+                "grows where a comet will land: get out of it, or jump just before it hits. Jumps rise higher than they would " +
+                "under constant gravity, because gravity weakens as you go up.",
+                "Ludum Dare 38 theme, \"A Small World\""),
 
             new DemoInfo("03", "Chore Rush", "Time Management", Arcade,
                 "Juggle household jobs against the clock before everything piles up.",

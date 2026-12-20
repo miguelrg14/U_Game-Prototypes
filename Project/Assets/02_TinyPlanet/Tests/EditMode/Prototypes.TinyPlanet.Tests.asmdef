@@ -1,0 +1,25 @@
+{
+    "name": "Prototypes.TinyPlanet.Tests",
+    "rootNamespace": "Prototypes.TinyPlanet.Tests",
+    "references": [
+        "Prototypes.Shared",
+        "Prototypes.TinyPlanet",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
