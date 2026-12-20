@@ -16,19 +16,22 @@ namespace Prototypes.Menu
 
         public const string Arcade = "Arcade";
         public const string Action = "Action";
+        public const string Rivals = "Rivals";
 
-        public static readonly string[] Categories = { Arcade, Action };
+        public static readonly string[] Categories = { Arcade, Action, Rivals };
 
         public static string CategoryBlurb(string category) => category switch
         {
             Arcade => "One rule, easy to learn, hard to put down",
-            _ => "Movement and combat",
+            Action => "Movement and combat",
+            _ => "Against AI opponents: racing and strategy",
         };
 
         public static Color CategoryColor(string category) => category switch
         {
             Arcade => new Color32(240, 186, 90, 255),
-            _ => new Color32(235, 100, 90, 255),
+            Action => new Color32(235, 100, 90, 255),
+            _ => new Color32(110, 170, 240, 255),
         };
 
         // Original games of my own. Each one takes the starting idea named in Inspiration, never its art, levels or names.
@@ -84,6 +87,35 @@ namespace Prototypes.Menu
                 "Drift into the band between 7 and 11 m and the current carries you, because drag pulls you toward the " +
                 "water's speed, not toward zero. Watch the air bar: deep pearls pay more, but you have to come back up.",
                 "Sebastian Lague, \"Swordfish\""),
+            new DemoInfo("06", "Paperplanes", "Wave Shooter", Arcade,
+                "A paper plane over a desk against six waves of enemy planes that fire back: gliders fly straight, weavers swing, bombers stay up and aim at you. Three lives, a moment of invulnerability after each hit, and a bot that dodges by looking half a second ahead.",
+                "PP_Paperplanes",
+                new[] { "W A S D or arrows: fly  ·  Space or click: fire",
+                        "P: autopilot  ·  Enter: play again" },
+                "Watch the spawner in the panel: it counts down, sends a wave one plane at a time, then waits until every " +
+                "plane of it is shot down or gone. Bombers take six hits and aim, so stay moving while you work on one.",
+                "My own Battle Paperplanes (ESNE), rebuilt"),
+
+            new DemoInfo("07", "Racing", "Grip · Racing Line · AI Drivers", Rivals,
+                "A top-down race against three AI drivers. The cars have a grip limit: past it they run wide instead of turning tighter. The AI aims a little ahead on the track, brakes so every corner in sight can still be taken, and feels for other cars and the grass with five whiskers.",
+                "RC_Racing",
+                new[] { "W / S or arrows: throttle and brake  ·  A / D: steer",
+                        "R: restart  ·  C: whole track  ·  P: autopilot" },
+                "Brake before the corner, not in it: the sideways load in the panel turns red at the grip limit and the car " +
+                "starts to run wide. The AI cars brake at the last point from which v ≤ √(v_corner² + 2·a·d) still holds; " +
+                "their whiskers go red when they sense you.",
+                "My own Unity Lab racing prototype, rebuilt"),
+
+            new DemoInfo("08", "Skirmish", "Real-Time Strategy", Rivals,
+                "Harvest crystals, train workers, soldiers and artillery, and destroy the enemy base before an AI commander destroys yours. Units run small state machines on their orders, see through a vision matrix, and wait their turn at the crystals.",
+                "SK_Skirmish",
+                new[] { "Left drag or click: select  ·  Right click: move, attack, harvest",
+                        "1 / 2 / 3: train worker, soldier, artillery  ·  R: new battle  ·  P: autopilot" },
+                "Send soldiers with a right click on the ground and they fight whatever they see on the way. Artillery hits " +
+                "from far and splashes, but cannot fire up close and backs away. Two workers fit at a crystal: a third " +
+                "waits in a queue. The enemy attacks once its army is big enough, and needs a bigger one each time.",
+                "My own Unity Lab RTS prototype, rebuilt"),
+
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

@@ -23,5 +23,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/05_DeepDive/Scenes/DD_DeepDive.unity
     guid: 2585262af1632174ca6538d6f4bf76e5
+  - enabled: 1
+    path: Assets/06_Paperplanes/Scenes/PP_Paperplanes.unity
+    guid: 8f90edfcdcd2bcb49a4458cddabdbd13
+  - enabled: 1
+    path: Assets/07_Racing/Scenes/RC_Racing.unity
+    guid: 436bfec8a9db3f84ebdc190166595446
+  - enabled: 1
+    path: Assets/08_Skirmish/Scenes/SK_Skirmish.unity
+    guid: 0678040dc2614454ab11002718e203e6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

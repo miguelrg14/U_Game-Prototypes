@@ -21,7 +21,12 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 03 ✅ | Tareas contra reloj | Lague, *Super-Chore-Man* (`R39`) | Casa propia, caminos BFS, cuatro políticas de planificación medidas |
 | 04 ✅ | Plataformas 2.5D con espada | Lague, *Swordface2_5D* (`R40`) | Controlador por tiles, coyote time, ataque por fases, tres enemigos, recorrido generado y comprobado por un bot |
 | 05 ✅ | Arcade submarino | Lague, *Swordfish* (`R41`) | Arrastre k·v + c·v² contra el agua, lastre, corriente, aire limitado, bot que vuelve a respirar |
+| 06 ✅ | Aviones de papel | Mi *Battle Paperplanes* (ESNE) | Generador de oleadas como máquina de estados, trayectorias cerradas, bot que esquiva mirando medio segundo adelante |
+| 07 ✅ | Carreras | Mi prototipo de carreras de *Unity-Lab* | Límite de agarre medido, progreso desenvuelto, IA que frena con √(v² + 2ad) y bigotes |
+| 08 ✅ | Escaramuza RTS | Mi RTS de *Unity-Lab* | Cola de cosecha, matriz de visión con eventos, máquinas de estados por orden, comandante de IA |
 
+> En 06–08 la idea de partida es mía; la demo se reescribe desde cero igual que las demás.
+>
 > Juegos propios: solo se toma la idea de partida, nunca arte, niveles ni nombres de los originales.
 
 ## Demos
@@ -31,3 +36,6 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [03 · Tareas contra reloj](03_ChoreRush.md)
 - [04 · Plataformas con espada](04_BladePlatformer.md)
 - [05 · Arcade submarino](05_DeepDive.md)
+- [06 · Aviones de papel](06_Paperplanes.md)
+- [07 · Carreras](07_Racing.md)
+- [08 · Escaramuza](08_Skirmish.md)
