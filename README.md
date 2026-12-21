@@ -33,6 +33,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 19 | Auto-battler · shared pool · merges into stars · traits · hex fights · machine rival | Auto Battler | ✅ |
 | 20 | Turn-based tactics · terrain cost and cover · counterattacks · threat-aware AI | Grid Tactics | ✅ |
 | 21 | Fighting game · frame data · motion inputs · guard heights · combos · reaction-limited AI | Brawler | ✅ |
+| 22 | Rhythm runner · spectral-flux onsets · tempo and beat phase · courses from your own songs | Beat Runner | ✅ |
 
 ## Earlier prototypes
 
@@ -70,6 +71,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Two characters on a harbour at dusk, one speaking in the text box, with the story checker's report in the panel](docs/media/18_story_engine.png) | ![Two small armies fighting on a hex board, with health and mana bars, the bench and the shop below and the active traits in the panel](docs/media/19_auto_battler.png) |
 | **20 · Grid Tactics** | **21 · Brawler** |
 | ![Blue and red armies of knights, archers, mages, clerics and riders on a map with forests, hills, a river and rocks, Red's reach shaded in red](docs/media/20_grid_tactics.png) | ![Two fighters on a rooftop at dusk, one guarding low, with health bars, timer and the frame data table in the panel](docs/media/21_brawler.png) |
+| **22 · Beat Runner** | |
+| ![A neon road in perspective with hurdles, bars and orbs, beat lines on the road and the song's spectrum as a skyline](docs/media/22_beat_runner.png) | |
 
 ## Highlights
 
@@ -94,6 +97,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Auto Battler (19).** Buy from a unit pool shared with a rival, merge three copies into a star, and field units whose traits add bonuses once two or four different ones are on the board. Fights run alone and without chance on a hex grid: each unit walks a shortest free path to the nearest enemy, ties go to the weaker one so focus fire appears by itself, and mana from hits turns into abilities. The machine rival banks gold for interest, buys copies for merges and units that finish a trait, and beats a random buyer at least 17 games in 20.
 - **Grid Tactics (20).** Two small armies take turns on a random map whose open tiles are always joined up. Movement comes from a Dijkstra search over ground costs, where enemies block and friends can be passed; forests and hills give cover, magic ignores half of armour, and a survivor strikes back if the attacker is within its range. The machine side tries every reachable tile and action, scoring damage, kills, counterattacks, cover and a threat map of the damage enemies could bring next turn, with caution that fades so two careful sides cannot stall. It beats random play on at least 11 maps in 12.
 - **Brawler (21).** A one-on-one fighter at a fixed sixty steps a second. Moves are data: startup, active and recovery frames, guard height and a hitbox that only exists while active. Specials are read from direction motions relative to facing, a light hit that lands cancels into them, presses during the hit freeze are buffered, and combos scale down. The panel shows the frame advantage of every exchange. The machine opponent plays through the same pad, sees you twelve frames late, and so guards ahead of time up close while answering jumps, bolts and missed moves.
+- **Beat Runner (22).** A three-lane runner whose course is built from the music: spectra from an own radix-2 FFT, spectral flux for the whole spectrum and for low and high bands, peak picking for onsets, and a comb over the flux autocorrelation for the tempo so a song is not read at half, double or two thirds of its speed. Kicks near the beat become hurdles, snares bars, the rest orbs laned by brightness. Built-in tracks come from a small synth whose beats are known, which the tests use; any WAV, OGG or MP3 in the Songs folder is analysed when chosen.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -121,6 +125,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.AutoBattler.Tests` | Hex distance matches neighbour steps; three copies merge where one stood on the board; nine chain into three stars; a full bench still takes the copy that merges; income with interest and streaks; shop odds by level and a pool that runs out; traits count different units; the board holds only as many units as the level; two stars beat one; fights are deterministic; the brain beats random buyers |
 | `Prototypes.GridTactics.Tests` | Terrain costs and blocking; enemies block and friends are passed but not stood on; damage with cover, magic and the minimum; counters only within range; archers shoot further from hills; acting applies the forecast and a kill has no counter; healing stops at full; moves follow turn, distance and once per turn; maps are joined up; the tactician takes a kill, beats random play and ends a mirror match in time |
 | `Prototypes.Brawler.Tests` | Range and whiffs; guarding and ducking; lows need a crouching guard and overheads a standing one; motions read by facing; bolt and rising strike come out, the latter invulnerable; a landed jab cancels into a heavy with a buffered press; combo scaling; bodies push apart within the stage; rounds and the match; time-outs; deterministic matches; skill wins; the brain avoids most jabs |
+| `Prototypes.BeatRunner.Tests` | The FFT matches a plain DFT; known clicks are found within 30 ms; resampling keeps the length; the tempo of tracks at 96, 120 and 140 bpm and their beat phase; kicks show in the low band on the beat; the course is readable; hurdles need a jump and bars a slide; the bot runs three songs with no hits; the synth is deterministic |
 
 ## How to run
 
@@ -163,6 +168,7 @@ Project/                        Unity project
     19_AutoBattler/              Auto-battler: shop, merges, traits, hex combat, rival brain
     20_GridTactics/              Turn-based tactics: terrain, ranges, counters, threat-aware AI
     21_Brawler/                  Fighting game: frame data, motions, guarding, combos, AI
+    22_BeatRunner/               Rhythm runner: onsets, tempo, courses from songs, synth
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

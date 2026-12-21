@@ -37,6 +37,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 19 ✅ | Auto-battler | Género (lista de ideas) | Fondo compartido, fusiones en estrellas, rasgos, combate determinista en hexágonos, IA con ahorro |
 | 20 ✅ | Tácticas por turnos | Género (lista de ideas) | Dijkstra con coste de terreno, cobertura, contraataques, IA con mapa de amenaza |
 | 21 ✅ | Juego de lucha | Género (lista de ideas) | Frames de golpe, movimientos de dirección, alturas de guardia, combos, IA con tiempo de reacción |
+| 22 ✅ | Corredor rítmico con tus canciones | Género (lista de ideas) | FFT propia, flujo espectral por bandas, tempo con peine de autocorrelación, recorrido desde la música |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -66,3 +67,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [19 · Auto Battler](19_AutoBattler.md)
 - [20 · Tácticas por turnos](20_GridTactics.md)
 - [21 · Brawler](21_Brawler.md)
+- [22 · Beat Runner](22_BeatRunner.md)

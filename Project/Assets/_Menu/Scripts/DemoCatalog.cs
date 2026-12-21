@@ -227,6 +227,14 @@ namespace Prototypes.Menu
                 "Turn on the hitboxes: the red box only exists during a move's active frames, and the panel shows how many frames " +
                 "ahead or behind each exchange leaves the attacker, which is what makes a move safe or punishable.",
                 "The one-on-one fighting game genre"),
+            new DemoInfo("22", "Beat Runner", "Rhythm Runner · Onset and Tempo Detection", Arcade,
+                "A three-lane runner whose course comes from the music. The song's samples are turned into spectra; where sounds start, how fast the beat goes and where it falls are found from them, and kicks, snares and the rest become hurdles, bars and orbs. Plays built-in synthesised tracks or your own WAV, OGG and MP3 files.",
+                "RB_BeatRunner",
+                new[] { "A / D: change lane  ·  W or Space: jump  ·  S: slide",
+                        "Pick a song in the panel  ·  Enter: run again  ·  P: autopilot" },
+                "The beat lines on the road come from the tempo and phase the analysis found, not from the file. Drop a song of " +
+                "your own into the Songs folder: its course is built the moment you choose it.",
+                "The rhythm runner genre, playing your own songs"),
 
 
         };

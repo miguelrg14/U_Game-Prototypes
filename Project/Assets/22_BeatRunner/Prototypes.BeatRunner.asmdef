@@ -1,0 +1,17 @@
+{
+    "name": "Prototypes.BeatRunner",
+    "rootNamespace": "Prototypes.BeatRunner",
+    "references": [
+        "Prototypes.Shared",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
