@@ -39,6 +39,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 25 | Street basketball · shots as real throws · solid rim and backboard | Hoops | ✅ |
 | 26 | Team football · passing lanes · pitch control | Five a Side | ✅ |
 | 27 | Blocks · greedy meshing · flooded light | Voxel Sandbox | ✅ |
+| 28 | Third-person adventure · locks and keys · lock-on combat | Ruins Quest | ✅ |
 
 ## Earlier prototypes
 
@@ -82,6 +83,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Karts seen from behind on a kerbed road, with a minimap and the place in the race](docs/media/24_kart_racer.png) | ![Two players in the air in a caged court at dusk, the ball above the shooter and the release meter beside](docs/media/25_hoops.png) |
 | **26 · Five a Side** | **27 · Voxel Sandbox** |
 | ![A football pitch from above, tinted by which team reaches each square first, with pass options drawn from the man on the ball](docs/media/26_five_a_side.png) | ![A cottage of blocks on an island at night, its lamps lighting the trees around it](docs/media/27_voxel_sandbox.png) |
+| **28 · Ruins Quest** | |
+| ![A hero in a red scarf facing a horned warden among sunlit ruins](docs/media/28_ruins_quest.png) | |
 
 ## Highlights
 
@@ -112,6 +115,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Hoops (25).** One on one from the side, where no shot is decided beforehand: the throw is the exact arc through the hoop, spoiled a little by the release timing, the distance and a hand in the face, and then a solid rim and backboard decide. Steals need the dribble to be away from the hand; machine skill changes its reaction and release, never its speed or aim.
 - **Five a Side (26).** Ten players who pass because it pays. The man on the ball weighs every shot, pass and run by its worth times how safe it is, minus what losing it would cost where it would be cut. A pass is safe if the receiver, coming to meet the ball, reaches some point of the lane before any rival. Even games average 2.9 goals and 44 passes, 84% completed, and the team beats one that only chases the ball 58 goals to 4 over eight games.
 - **Voxel Sandbox (27).** An island of 442,368 blocks with two lights per cell, sky and lamps. Changing a block puts out only the light that depended on it and lets the rest flow back: 70 cells per change on average, and after a thousand changes the result is identical to lighting the island from scratch. Visible faces are joined into rectangles only along the axes where their light stays the same.
+- **Ruins Quest (28).** Sixteen rooms joined by a random tree, with every key placed on the near side of its gate: 300 ruins checked, all can be finished and none lets you skip a key. Shadows are walked through the map of heights in the pixel shader, for the sun and up to eight lamps, so they are exact and follow gates and crates without shadow maps. The autopilot climbs, solves the crate and fights with the same commands as a person.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -145,6 +149,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.Hoops.Tests` | The aim passes through the hoop; good timing goes in and bad timing does not; far shots are harder and count three; contests, dunks, steals and the shot clock follow their rules; a loose ball never gains energy; the brain beats random buttons and more skill wins more games |
 | `Prototypes.FiveASide.Tests` | The ball rolls as predicted and each goal counts once; the pass margin tells who really gets there; an open goal is shot at and a covered one is not; the team beats a swarm; even games have believable goals, shots and passing |
 | `Prototypes.VoxelSandbox.Tests` | A thousand changes keep the light equal to one computed from scratch; joined faces cover the same area; triangles face outwards; the ray finds the block and its face; walkers land, stop at walls and never fall through; only changes are saved |
+| `Prototypes.RuinsQuest.Tests` | 300 ruins can be finished and need every key; the crate's answer works; the autopilot finishes twelve ruins; ledges in reach are climbed and walls are not; a roll goes through a blow; guards take turns; the camera is never inside a stone |
 
 ## How to run
 
@@ -193,6 +198,7 @@ Project/                        Unity project
     25_Hoops/                    Street basketball: ballistic shots, rim, machine player
     26_FiveASide/               Team football: passing lanes, marking, pitch control
     27_VoxelSandbox/            Blocks: greedy meshing, flooded light, digging and building
+    28_RuinsQuest/               Third-person adventure: locks and keys, crate puzzles, combat, chase camera
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

@@ -89,5 +89,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/27_VoxelSandbox/Scenes/VX_VoxelSandbox.unity
     guid: 5ac5e341e78a69d48b0fe4fea39261f1
+  - enabled: 1
+    path: Assets/28_RuinsQuest/Scenes/RQ_RuinsQuest.unity
+    guid: cb75b7d9d18da7d4c8bf96be9d20e177
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

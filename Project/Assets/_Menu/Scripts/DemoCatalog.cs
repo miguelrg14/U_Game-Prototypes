@@ -275,6 +275,14 @@ namespace Prototypes.Menu
                 "Set the hour to midnight and put a lamp in a cave: the light goes round corners and stops at walls. The panel shows how few " +
                 "cells each change relights, and how many faces were joined into each quad. Turn off the corner shade to see what it adds.",
                 "The voxel sandbox genre"),
+            new DemoInfo("28", "Ruins Quest", "Third-Person Adventure · Locks and Keys · Lock-On Combat", Action,
+                "A ruin of sixteen rooms, different every time and always possible to finish: each key lies on the near side of its gate. One is up a climb, one in a cage that a crate opens, one with the guards. A warden waits beside the relic.",
+                "RQ_RuinsQuest",
+                new[] { "Click: take the mouse, Tab gives it back  ·  WASD: walk  ·  Shift: run  ·  Space: jump, or climb a ledge",
+                        "Left or J: strike, three in a row  ·  Right or C: roll  ·  F: lock on  ·  P: autopilot  ·  N: another ruin" },
+                "Back into a corner: the camera's arm shortens at once and grows back slowly. Let several guards strike at the same time in the panel " +
+                "and see how much taking turns was helping you. Shadows are walked through the map of heights, so they follow the crate and the gates.",
+                "The third-person adventure genre"),
 
 
         };
