@@ -267,6 +267,14 @@ namespace Prototypes.Menu
                 "Lines from the man on the ball go from red to green by how safe the pass is: it asks, all along the lane, whether a rival " +
                 "gets there before the ball. Turn on the space map to see the ground each team controls, and where the free man will appear.",
                 "The arcade football genre"),
+            new DemoInfo("27", "Voxel Sandbox", "Blocks · Greedy Meshing · Flooded Light", Action,
+                "An island of 442,368 blocks to dig, build on and light. Only the faces you can see are drawn, joined into as few quads as their light allows. Sunlight falls down shafts and lamps fade a step at a time; when a block changes, only the light it touched is worked out again.",
+                "VX_VoxelSandbox",
+                new[] { "Click: take the mouse, Tab gives it back  ·  WASD: walk  ·  Shift: run  ·  Space: jump or swim  ·  F: fly",
+                        "Left: dig  ·  Right: place  ·  1–9 or wheel: block  ·  K / L: save, load  ·  P: autopilot  ·  R: new island" },
+                "Set the hour to midnight and put a lamp in a cave: the light goes round corners and stops at walls. The panel shows how few " +
+                "cells each change relights, and how many faces were joined into each quad. Turn off the corner shade to see what it adds.",
+                "The voxel sandbox genre"),
 
 
         };

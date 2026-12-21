@@ -38,6 +38,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 24 | Kart racing · drift boosts · items weighted by place · own perspective projection | Kart Racer | ✅ |
 | 25 | Street basketball · shots as real throws · solid rim and backboard | Hoops | ✅ |
 | 26 | Team football · passing lanes · pitch control | Five a Side | ✅ |
+| 27 | Blocks · greedy meshing · flooded light | Voxel Sandbox | ✅ |
 
 ## Earlier prototypes
 
@@ -79,8 +80,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A neon road in perspective with hurdles, bars and orbs, beat lines on the road and the song's spectrum as a skyline](docs/media/22_beat_runner.png) | ![A ship's galley from above, two cooks with the job each has claimed and the open orders](docs/media/23_galley_rush.png) |
 | **24 · Kart Racer** | **25 · Hoops** |
 | ![Karts seen from behind on a kerbed road, with a minimap and the place in the race](docs/media/24_kart_racer.png) | ![Two players in the air in a caged court at dusk, the ball above the shooter and the release meter beside](docs/media/25_hoops.png) |
-| **26 · Five a Side** | |
-| ![A football pitch from above, tinted by which team reaches each square first, with pass options drawn from the man on the ball](docs/media/26_five_a_side.png) | |
+| **26 · Five a Side** | **27 · Voxel Sandbox** |
+| ![A football pitch from above, tinted by which team reaches each square first, with pass options drawn from the man on the ball](docs/media/26_five_a_side.png) | ![A cottage of blocks on an island at night, its lamps lighting the trees around it](docs/media/27_voxel_sandbox.png) |
 
 ## Highlights
 
@@ -110,6 +111,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Kart Racer (24).** Eight karts on three circuits described by distance and lateral offset. Holding a drift keeps speed and charges a boost in three steps, worth two to three seconds a lap. Item odds depend on the place, and that is the only catch-up: rivals get no hidden speed. The view is an own perspective projection over the 2D shape batch, with near-plane clipping, back-face culling and depth sorting.
 - **Hoops (25).** One on one from the side, where no shot is decided beforehand: the throw is the exact arc through the hoop, spoiled a little by the release timing, the distance and a hand in the face, and then a solid rim and backboard decide. Steals need the dribble to be away from the hand; machine skill changes its reaction and release, never its speed or aim.
 - **Five a Side (26).** Ten players who pass because it pays. The man on the ball weighs every shot, pass and run by its worth times how safe it is, minus what losing it would cost where it would be cut. A pass is safe if the receiver, coming to meet the ball, reaches some point of the lane before any rival. Even games average 2.9 goals and 44 passes, 84% completed, and the team beats one that only chases the ball 58 goals to 4 over eight games.
+- **Voxel Sandbox (27).** An island of 442,368 blocks with two lights per cell, sky and lamps. Changing a block puts out only the light that depended on it and lets the rest flow back: 70 cells per change on average, and after a thousand changes the result is identical to lighting the island from scratch. Visible faces are joined into rectangles only along the axes where their light stays the same.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -142,6 +144,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.KartRacer.Tests` | Circuits never touch themselves; locating a point gives its place back; longer drifts give longer boosts; grass ends a drift; barriers hold; reversing over the line counts no lap; the leader defends and the last attacks; sparks follow the road; drifting beats steering on every circuit; a full grid finishes close together |
 | `Prototypes.Hoops.Tests` | The aim passes through the hoop; good timing goes in and bad timing does not; far shots are harder and count three; contests, dunks, steals and the shot clock follow their rules; a loose ball never gains energy; the brain beats random buttons and more skill wins more games |
 | `Prototypes.FiveASide.Tests` | The ball rolls as predicted and each goal counts once; the pass margin tells who really gets there; an open goal is shot at and a covered one is not; the team beats a swarm; even games have believable goals, shots and passing |
+| `Prototypes.VoxelSandbox.Tests` | A thousand changes keep the light equal to one computed from scratch; joined faces cover the same area; triangles face outwards; the ray finds the block and its face; walkers land, stop at walls and never fall through; only changes are saved |
 
 ## How to run
 
@@ -189,6 +192,7 @@ Project/                        Unity project
     24_KartRacer/                Kart racing: circuits, drift boosts, items, rivals
     25_Hoops/                    Street basketball: ballistic shots, rim, machine player
     26_FiveASide/               Team football: passing lanes, marking, pitch control
+    27_VoxelSandbox/            Blocks: greedy meshing, flooded light, digging and building
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

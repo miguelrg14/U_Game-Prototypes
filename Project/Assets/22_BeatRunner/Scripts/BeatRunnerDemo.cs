@@ -468,7 +468,10 @@ namespace Prototypes.BeatRunner
                 PanelGUI.Value("Hurdles · bars · orbs", $"{chart.Notes.Count(n => n.Kind == NoteKind.Hurdle)} · {chart.Notes.Count(n => n.Kind == NoteKind.Bar)} · {chart.Notes.Count(n => n.Kind == NoteKind.Orb)}");
             }
             foreach (var s in songs)
-                if (PanelGUI.Button(s == current ? $"▶ {s.Name}" : s.Name)) Pick(s);
+                if (PanelGUI.Button(s == current ? $"• {s.Name}" : s.Name)) Pick(s);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PanelGUI.Muted("The desktop version also plays your own WAV, OGG and MP3 files.");
+#else
             PanelGUI.Muted($"Put WAV, OGG or MP3 files in {SongsFolder} and rescan: each is analysed when chosen.");
             if (PanelGUI.Button("Rescan the Songs folder")) Scan();
             if (PanelGUI.Button("Open the Songs folder"))
@@ -476,6 +479,7 @@ namespace Prototypes.BeatRunner
                 Directory.CreateDirectory(SongsFolder);
                 Application.OpenURL(new Uri(SongsFolder).AbsoluteUri);
             }
+#endif
             PanelGUI.Header("Play");
             PanelGUI.Muted("A / D change lane, W or Space jumps the red hurdles, S slides under the blue bars, orbs are collected by being in their lane.");
             autopilot = PanelGUI.Toggle("Autopilot (P)", autopilot);

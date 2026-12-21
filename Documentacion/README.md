@@ -42,6 +42,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 24 ✅ | Carreras de karts | Género (lista de ideas) | Derrape con turbo por niveles, objetos según el puesto, proyección en perspectiva propia |
 | 25 ✅ | Baloncesto callejero | Género (lista de ideas) | Tiro balístico exacto con error por momento, distancia y defensa; aro y tablero sólidos |
 | 26 ✅ | Fútbol 5 | Género (lista de ideas) | Líneas de pase por tiempos de llegada, valor de cada opción, marcaje y mapa de espacios |
+| 27 ✅ | Mundo de cubos | Género (lista de ideas) | Malla de caras unidas, luz de cielo y lámparas por inundación, cavar y construir |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -76,3 +77,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [24 · Kart Racer](24_KartRacer.md)
 - [25 · Hoops](25_Hoops.md)
 - [26 · Five a Side](26_FiveASide.md)
+- [27 · Voxel Sandbox](27_VoxelSandbox.md)

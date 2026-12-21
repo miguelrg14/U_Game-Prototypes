@@ -415,7 +415,7 @@ namespace Prototypes.KartRacer
             PanelGUI.Title("Kart Racer", "Drift, boost, items");
             PanelGUI.Header("Race");
             for (int i = 0; i < Track.All.Length; i++)
-                if (PanelGUI.Button(i == trackIndex ? $"▶ {Track.All[i].Name}" : Track.All[i].Name))
+                if (PanelGUI.Button(i == trackIndex ? $"• {Track.All[i].Name}" : Track.All[i].Name))
                 {
                     trackIndex = i;
                     Restart();
