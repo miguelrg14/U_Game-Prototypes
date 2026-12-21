@@ -92,5 +92,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/28_RuinsQuest/Scenes/RQ_RuinsQuest.unity
     guid: cb75b7d9d18da7d4c8bf96be9d20e177
+  - enabled: 1
+    path: Assets/29_NightShift/Scenes/NS_NightShift.unity
+    guid: 1b501fdc6ec367f4ea2690dd0f91429c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

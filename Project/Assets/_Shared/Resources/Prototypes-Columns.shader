@@ -74,13 +74,13 @@ Shader "Hidden/Prototypes/Columns"
             {
                 if (kind < 0.5) return 1.0;
                 float2 uv = abs(n.y) > 0.5 ? p.xz : abs(n.x) > 0.5 ? p.zy : p.xy;
+                // Joints fade out before they are thinner than a pixel. Measured before the rows are shifted, or every shift would show
+                float wide = max(fwidth(uv.x), fwidth(uv.y));
                 float2 size = kind < 1.5 ? float2(0.9, 0.4) : kind < 2.5 ? float2(1.0, 1.0) : float2(2.2, 0.25);
                 float row = floor(uv.y / size.y);
                 if (kind < 1.5 || kind > 2.5) uv.x += row * size.x * 0.37;
                 float2 piece = floor(uv / size), at = (uv / size - piece) * size;
                 float edge = min(min(at.x, size.x - at.x), min(at.y, size.y - at.y));
-                // Joints fade out before they are thinner than a pixel
-                float wide = max(fwidth(uv.x), fwidth(uv.y));
                 half joint = lerp(0.62, 1.0, smoothstep(0.012, 0.03 + wide, edge));
                 joint = lerp(joint, 0.96, saturate(wide * 14.0 - 0.3));
                 return joint * lerp(0.86, 1.08, Hash(piece + kind * 17.0)) * lerp(0.95, 1.04, Hash(floor(uv * 12.0)));

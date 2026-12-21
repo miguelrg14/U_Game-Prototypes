@@ -283,6 +283,14 @@ namespace Prototypes.Menu
                 "Back into a corner: the camera's arm shortens at once and grows back slowly. Let several guards strike at the same time in the panel " +
                 "and see how much taking turns was helping you. Shadows are walked through the map of heights, so they follow the crate and the gates.",
                 "The third-person adventure genre"),
+            new DemoInfo("29", "Night Shift", "First-Person Horror · A Hunter That Guesses", Action,
+                "A dark basement, four fuses to find and something that listens. It is never told where you are: it keeps a map of where you may be, which spreads as time passes, empties where it looks and gathers where it hears a noise.",
+                "NS_NightShift",
+                new[] { "Click: take the mouse, Tab gives it back  ·  WASD: walk  ·  Shift: run  ·  C: sneak  ·  E: hide, set fuses",
+                        "Left or T: torch  ·  F: flash that blinds it, a third of the battery  ·  Right or G: throw a can  ·  M: its mind" },
+                "Show what it believes and throw a can: the red stain jumps to the noise. Hide in a locker and wait: it cannot see inside, so its doubt " +
+                "piles up there until it comes to look. Running is heard from fourteen metres on foot, walking from seven.",
+                "The survival horror genre"),
 
 
         };
