@@ -235,6 +235,14 @@ namespace Prototypes.Menu
                 "The beat lines on the road come from the tempo and phase the analysis found, not from the file. Drop a song of " +
                 "your own into the Songs folder: its course is built the moment you choose it.",
                 "The rhythm runner genre, playing your own songs"),
+            new DemoInfo("23", "Galley Rush", "Co-op Kitchen · Shared Job Planning", Arcade,
+                "Chop, cook, plate and serve before the orders walk out, alone with a crew mate or with a second player. The crew matches everything lying in the kitchen to the orders and claims whatever is still missing, so it picks up what you started and never does your job twice.",
+                "GR_GalleyRush",
+                new[] { "WASD: walk and face  ·  Space: take, drop, plate, serve  ·  E: chop",
+                        "Second player: arrows, Enter, Right Shift  ·  P: autopilot  ·  R: new shift" },
+                "Leave a chopped tomato on a counter: your crew mate will use it. The label over each cook says which job it has " +
+                "claimed. Two cooks meeting in a corridor plan around where the other is going, not where it is.",
+                "The co-op cooking genre"),
 
 
         };

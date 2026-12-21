@@ -74,5 +74,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/22_BeatRunner/Scenes/RB_BeatRunner.unity
     guid: 605b2a7ec9e1d774f9b365e33375bdf2
+  - enabled: 1
+    path: Assets/23_GalleyRush/Scenes/GR_GalleyRush.unity
+    guid: 98bcd3b1e2eda8d439cdf3e1d1a3d7c6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
