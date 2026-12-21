@@ -15,7 +15,7 @@ namespace Prototypes.NightShift
         Night night;
         Worker worker;
         ColumnsView view;
-        Sounds sounds;
+        Synth sounds;
         Camera cam;
         Texture2D mind;
         Color32[] texels;
@@ -29,7 +29,7 @@ namespace Prototypes.NightShift
         void Awake()
         {
             view = new ColumnsView();
-            sounds = new Sounds(gameObject);
+            sounds = Sounds.Create(gameObject);
             cam = Camera.main;
             if (cam != null)
             {

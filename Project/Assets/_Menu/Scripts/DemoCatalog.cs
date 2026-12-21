@@ -291,6 +291,14 @@ namespace Prototypes.Menu
                 "Show what it believes and throw a can: the red stain jumps to the noise. Hide in a locker and wait: it cannot see inside, so its doubt " +
                 "piles up there until it comes to look. Running is heard from fourteen metres on foot, walking from seven.",
                 "The survival horror genre"),
+            new DemoInfo("30", "Arena Breach", "First-Person Shooter · Robots That Fight as a Squad", Action,
+                "Hold a walled yard against six waves of robots. They share the last place they saw you, pick ground that hides them from there, come out to shoot together and send somebody round your side.",
+                "AB_ArenaBreach",
+                new[] { "Click: take the mouse, Tab gives it back  ·  WASD: move  ·  Space: jump  ·  Shift or C: slide  ·  Left: shoot  ·  R: reload",
+                        "1, 2, 3 or wheel: rifle, scatter, rail  ·  M: what they think  ·  P: autopilot  ·  Enter: again  ·  N: another yard" },
+                "Show what they think: green is good ground for one of them, and it changes as you move. Then turn the squad off and they walk straight at you. " +
+                "The rifle always kicks the same way, up and then side to side, so you can learn to pull against it.",
+                "The arena shooter genre"),
 
 
         };

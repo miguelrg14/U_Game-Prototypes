@@ -45,6 +45,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 27 ✅ | Mundo de cubos | Género (lista de ideas) | Malla de caras unidas, luz de cielo y lámparas por inundación, cavar y construir |
 | 28 ✅ | Aventura en tercera persona | Género (lista de ideas) | Ruinas con llaves siempre resolubles, cámara con brazo, combate por turnos de ataque, sombras sobre mapa de alturas |
 | 29 ✅ | Terror en primera persona | Género (lista de ideas) | Mapa de probabilidad de la criatura, sonido por el camino andando, linterna con sombras, director de tensión |
+| 30 ✅ | Disparos en primera persona | Género (lista de ideas) | Elección de cobertura por puntos, papeles en el grupo, retroceso que se aprende |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -82,3 +83,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [27 · Voxel Sandbox](27_VoxelSandbox.md)
 - [28 · Ruins Quest](28_RuinsQuest.md)
 - [29 · Night Shift](29_NightShift.md)
+- [30 · Arena Breach](30_ArenaBreach.md)

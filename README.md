@@ -41,6 +41,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 27 | Blocks · greedy meshing · flooded light | Voxel Sandbox | ✅ |
 | 28 | Third-person adventure · locks and keys · lock-on combat | Ruins Quest | ✅ |
 | 29 | First-person horror · a hunter that guesses | Night Shift | ✅ |
+| 30 | First-person shooter · robots that fight as a squad | Arena Breach | ✅ |
 
 ## Earlier prototypes
 
@@ -86,6 +87,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A football pitch from above, tinted by which team reaches each square first, with pass options drawn from the man on the ball](docs/media/26_five_a_side.png) | ![A cottage of blocks on an island at night, its lamps lighting the trees around it](docs/media/27_voxel_sandbox.png) |
 | **28 · Ruins Quest** | **29 · Night Shift** |
 | ![A hero in a red scarf facing a horned warden among sunlit ruins](docs/media/28_ruins_quest.png) | ![A tall thin creature shielding itself in a red-lit corridor, with a map of what it believes below](docs/media/29_night_shift.png) |
+| **30 · Arena Breach** | |
+| ![A rail shot crossing a walled yard towards a robot, with a map of the ground the robots like below](docs/media/30_arena_breach.png) | |
 
 ## Highlights
 
@@ -118,6 +121,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Voxel Sandbox (27).** An island of 442,368 blocks with two lights per cell, sky and lamps. Changing a block puts out only the light that depended on it and lets the rest flow back: 70 cells per change on average, and after a thousand changes the result is identical to lighting the island from scratch. Visible faces are joined into rectangles only along the axes where their light stays the same.
 - **Ruins Quest (28).** Sixteen rooms joined by a random tree, with every key placed on the near side of its gate: 300 ruins checked, all can be finished and none lets you skip a key. Shadows are walked through the map of heights in the pixel shader, for the sun and up to eight lamps, so they are exact and follow gates and crates without shadow maps. The autopilot climbs, solves the crate and fights with the same commands as a person.
 - **Night Shift (29).** The creature is never told where the player is. It keeps a probability for every cell that spreads as time passes, empties where it looks and gathers round what it hears, and it walks to the likeliest place nearby. It cannot see into lockers, so doubt piles up there and it ends up checking them, which nobody programmed. Sound travels the way on foot, round corners. The careful autopilot gets out on 17 nights of 24; the same one without care, on 10.
+- **Arena Breach (30).** Robots share the last place they saw the player and score the ground around it: hidden from there, able to shoot from beside it, on another side than the rest. They come out together and one goes round the flank. Measured over 40 fights a side, this keeps them in sight 27% of the time instead of 31% and 79° apart instead of 66°, though simply rushing in does the autopilot more damage.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -153,6 +157,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.VoxelSandbox.Tests` | A thousand changes keep the light equal to one computed from scratch; joined faces cover the same area; triangles face outwards; the ray finds the block and its face; walkers land, stop at walls and never fall through; only changes are saved |
 | `Prototypes.RuinsQuest.Tests` | 300 ruins can be finished and need every key; the crate's answer works; the autopilot finishes twelve ruins; ledges in reach are climbed and walls are not; a roll goes through a blow; guards take turns; the camera is never inside a stone |
 | `Prototypes.NightShift.Tests` | Every basement can be walked; the belief never loses whoever walks unseen; looking empties what is seen but not lockers; running is heard from further; a can draws it, a flash blinds it only from in front; it opens the locker it suspects; care pays off |
+| `Prototypes.ArenaBreach.Tests` | Yards are even and whole; the kick repeats and fades; shots stop at walls; heads count double; robots hide where they cannot be seen and only know what they saw; the squad is less exposed and more spread out, and every fight ends |
 
 ## How to run
 
@@ -203,6 +208,7 @@ Project/                        Unity project
     27_VoxelSandbox/            Blocks: greedy meshing, flooded light, digging and building
     28_RuinsQuest/               Third-person adventure: locks and keys, crate puzzles, combat, chase camera
     29_NightShift/               First-person horror: belief map, sound round corners, torch shadows
+    30_ArenaBreach/              First-person shooter: cover scoring, squad roles, learnable recoil
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
