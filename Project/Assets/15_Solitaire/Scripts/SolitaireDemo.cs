@@ -118,7 +118,7 @@ namespace Prototypes.Solitaire
             // A fresh solver each time, so a search left running from an earlier deal never shares its tables
             var s = new SolitaireSolver { NodeLimit = nodeLimit };
             lastSolver = s;
-            solving = Task.Run(() => s.Solve(copy));
+            solving = Threads.Run(() => s.Solve(copy));
         }
 
         void Update()

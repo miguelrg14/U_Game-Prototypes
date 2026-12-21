@@ -113,7 +113,7 @@ namespace Prototypes.BoardGames
                 if (kind == GameKind.Chess)
                 {
                     var board = chess.Clone();
-                    thinking = Task.Run(() =>
+                    thinking = Threads.Run(() =>
                     {
                         var m = chessAi.Best(board, out int s);
                         lastScore = s * board.Side;
@@ -124,7 +124,7 @@ namespace Prototypes.BoardGames
                 else
                 {
                     var board = checkers.Clone();
-                    thinking = Task.Run(() =>
+                    thinking = Threads.Run(() =>
                     {
                         var m = checkersAi.Best(board, out int s);
                         lastScore = s * board.Side;

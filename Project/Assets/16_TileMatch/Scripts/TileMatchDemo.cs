@@ -98,7 +98,7 @@ namespace Prototypes.TileMatch
             var s = new TileSolver();
             lastSolver = s;
             solvingForHint = forHint;
-            solving = Task.Run(() => s.Solve(copy));
+            solving = Threads.Run(() => s.Solve(copy));
         }
 
         void Update()

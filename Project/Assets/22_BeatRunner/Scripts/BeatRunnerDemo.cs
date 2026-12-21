@@ -150,7 +150,7 @@ namespace Prototypes.BeatRunner
         {
             status = "Listening for beats…";
             int seed = current.Seed + current.Name.Length;
-            working = Task.Run(() =>
+            working = Threads.Run(() =>
             {
                 var a = Analysis.Run(mono, rate);
                 return (a, Chart.Build(a, seed));

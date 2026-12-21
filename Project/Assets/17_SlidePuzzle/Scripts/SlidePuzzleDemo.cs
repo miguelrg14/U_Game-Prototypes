@@ -69,11 +69,11 @@ namespace Prototypes.SlidePuzzle
         {
             var copy = board.Clone();
             int n = size;
-            var optimal = new SlideSolver { NodeLimit = n == 3 ? long.MaxValue : 600000 };
-            var weighted = new SlideSolver { Weight = n == 5 ? 2.2f : 1.6f, NodeLimit = 20000000 };
+            var optimal = new SlideSolver { NodeLimit = n == 3 ? long.MaxValue : Threads.Available ? 600000 : 120000 };
+            var weighted = new SlideSolver { Weight = n == 5 ? 2.2f : 1.6f, NodeLimit = Threads.Available ? 20000000 : 600000 };
             running = optimal;
             solverTray = tray;
-            solving = Task.Run(() =>
+            solving = Threads.Run(() =>
             {
                 if (n <= 4)
                 {
