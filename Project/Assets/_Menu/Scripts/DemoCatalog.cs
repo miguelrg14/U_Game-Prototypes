@@ -259,6 +259,14 @@ namespace Prototypes.Menu
                 "The meter's marker follows your vertical speed: zero is the top of the jump. Run at the rim holding Space and the " +
                 "ball is dunked. The dribble can only be stolen while the ball is away from the hand and faces the thief.",
                 "The street basketball genre"),
+            new DemoInfo("26", "Five a Side", "Team Football · Passing Lanes", Arcade,
+                "Two minutes of indoor football on a boarded pitch. The man on the ball weighs every shot, pass and run by what it is worth and how likely it is to come off; his mates move to spots he can reach, and the other side presses one and marks the rest. You take over the man nearest the ball.",
+                "FS_FiveASide",
+                new[] { "WASD or arrows: run and aim  ·  Space: pass, or tackle without the ball  ·  E: shoot, up or down picks the post",
+                        "O: options on the ball  ·  V: who gets there first  ·  P: autopilot  ·  R: new match" },
+                "Lines from the man on the ball go from red to green by how safe the pass is: it asks, all along the lane, whether a rival " +
+                "gets there before the ball. Turn on the space map to see the ground each team controls, and where the free man will appear.",
+                "The arcade football genre"),
 
 
         };

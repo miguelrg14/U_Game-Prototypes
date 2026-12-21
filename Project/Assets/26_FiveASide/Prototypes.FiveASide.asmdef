@@ -1,0 +1,17 @@
+{
+    "name": "Prototypes.FiveASide",
+    "rootNamespace": "Prototypes.FiveASide",
+    "references": [
+        "Prototypes.Shared",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
