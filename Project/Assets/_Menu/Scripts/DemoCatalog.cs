@@ -243,6 +243,14 @@ namespace Prototypes.Menu
                 "Leave a chopped tomato on a counter: your crew mate will use it. The label over each cook says which job it has " +
                 "claimed. Two cooks meeting in a corridor plan around where the other is going, not where it is.",
                 "The co-op cooking genre"),
+            new DemoInfo("24", "Kart Racer", "Arcade Racing · Drift Boosts and Place-Weighted Items", Arcade,
+                "Eight karts, three circuits, seen from behind. Holding a drift turns harder and charges a boost in three steps. Boxes hand out items whose odds depend on your place: the leader gets things to defend with, the last ones the means to catch up.",
+                "KR_KartRacer",
+                new[] { "W / S: gas and brake  ·  A / D: steer  ·  hold Space in a bend: drift, let go: boost",
+                        "E: use the item  ·  P: autopilot  ·  R: new race" },
+                "Watch the sparks at the rear wheels: grey, blue, orange, pink, each a longer boost. A drifting driver laps two to " +
+                "three seconds faster than the same driver without it. The odds in the panel change as you move through the field.",
+                "The kart racing genre"),
 
 
         };
