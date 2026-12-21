@@ -219,6 +219,14 @@ namespace Prototypes.Menu
                 "Turn on the red overlay to see what the machine fears: every tile an enemy could hit next turn, darker where more " +
                 "damage can land. Hovering a target with a unit in hand shows the damage both ways before you commit.",
                 "The turn-based tactics genre"),
+            new DemoInfo("21", "Brawler", "Fighting Game · Frame Data · Motion Inputs", Action,
+                "A one-on-one fight between two fighters of my own, run at sixty steps a second. Every move has startup, active and recovery frames; attacks hit high, mid, low or from the air and must be guarded the right way; light hits cancel into specials typed as motions. The machine opponent sees you a few frames late.",
+                "BR_Brawler",
+                new[] { "A / D walk  ·  W jump  ·  S crouch  ·  J light  ·  K heavy  ·  L kick  ·  hold away to guard",
+                        "↓ ↘ → + punch: bolt  ·  → ↓ ↘ + punch: rising strike  ·  B: hitboxes  ·  P: autopilot" },
+                "Turn on the hitboxes: the red box only exists during a move's active frames, and the panel shows how many frames " +
+                "ahead or behind each exchange leaves the attacker, which is what makes a move safe or punishable.",
+                "The one-on-one fighting game genre"),
 
 
         };
