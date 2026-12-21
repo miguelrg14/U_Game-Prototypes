@@ -36,6 +36,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 22 | Rhythm runner · spectral-flux onsets · tempo and beat phase · courses from your own songs | Beat Runner | ✅ |
 | 23 | Co-op kitchen · job planning shared with the player · paths around moving cooks | Galley Rush | ✅ |
 | 24 | Kart racing · drift boosts · items weighted by place · own perspective projection | Kart Racer | ✅ |
+| 25 | Street basketball · shots as real throws · solid rim and backboard | Hoops | ✅ |
 
 ## Earlier prototypes
 
@@ -75,8 +76,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Blue and red armies of knights, archers, mages, clerics and riders on a map with forests, hills, a river and rocks, Red's reach shaded in red](docs/media/20_grid_tactics.png) | ![Two fighters on a rooftop at dusk, one guarding low, with health bars, timer and the frame data table in the panel](docs/media/21_brawler.png) |
 | **22 · Beat Runner** | **23 · Galley Rush** |
 | ![A neon road in perspective with hurdles, bars and orbs, beat lines on the road and the song's spectrum as a skyline](docs/media/22_beat_runner.png) | ![A ship's galley from above, two cooks with the job each has claimed and the open orders](docs/media/23_galley_rush.png) |
-| **24 · Kart Racer** | |
-| ![Karts seen from behind on a kerbed road, with a minimap and the place in the race](docs/media/24_kart_racer.png) | |
+| **24 · Kart Racer** | **25 · Hoops** |
+| ![Karts seen from behind on a kerbed road, with a minimap and the place in the race](docs/media/24_kart_racer.png) | ![Two players in the air in a caged court at dusk, the ball above the shooter and the release meter beside](docs/media/25_hoops.png) |
 
 ## Highlights
 
@@ -104,6 +105,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Beat Runner (22).** A three-lane runner whose course is built from the music: spectra from an own radix-2 FFT, spectral flux for the whole spectrum and for low and high bands, peak picking for onsets, and a comb over the flux autocorrelation for the tempo so a song is not read at half, double or two thirds of its speed. Kicks near the beat become hurdles, snares bars, the rest orbs laned by brightness. Built-in tracks come from a small synth whose beats are known, which the tests use; any WAV, OGG or MP3 in the Songs folder is analysed when chosen.
 - **Galley Rush (23).** A kitchen for one player and a crew mate, or two players. Each tick the crew matches every plate and ingredient in the room, whoever put it there, to the open orders; what is missing becomes jobs, and each free cook claims the most pressing one it can reach. Paths avoid where the others are going rather than where they are, which ends the endless sidestep of two cooks meeting in a corridor.
 - **Kart Racer (24).** Eight karts on three circuits described by distance and lateral offset. Holding a drift keeps speed and charges a boost in three steps, worth two to three seconds a lap. Item odds depend on the place, and that is the only catch-up: rivals get no hidden speed. The view is an own perspective projection over the 2D shape batch, with near-plane clipping, back-face culling and depth sorting.
+- **Hoops (25).** One on one from the side, where no shot is decided beforehand: the throw is the exact arc through the hoop, spoiled a little by the release timing, the distance and a hand in the face, and then a solid rim and backboard decide. Steals need the dribble to be away from the hand; machine skill changes its reaction and release, never its speed or aim.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -134,6 +136,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.BeatRunner.Tests` | The FFT matches a plain DFT; known clicks are found within 30 ms; resampling keeps the length; the tempo of tracks at 96, 120 and 140 bpm and their beat phase; kicks show in the low band on the beat; the course is readable; hurdles need a jump and bars a slide; the bot runs three songs with no hits; the synth is deterministic |
 | `Prototypes.GalleyRush.Tests` | Every station can be reached; meat cooks then burns; chopping needs someone at the board; plates only take what fits a dish; quick service pays more; the crew keeps up with the orders on eight seeds; two cooks beat one; the crew finishes what the player started; cooks pass each other in corridors |
 | `Prototypes.KartRacer.Tests` | Circuits never touch themselves; locating a point gives its place back; longer drifts give longer boosts; grass ends a drift; barriers hold; reversing over the line counts no lap; the leader defends and the last attacks; sparks follow the road; drifting beats steering on every circuit; a full grid finishes close together |
+| `Prototypes.Hoops.Tests` | The aim passes through the hoop; good timing goes in and bad timing does not; far shots are harder and count three; contests, dunks, steals and the shot clock follow their rules; a loose ball never gains energy; the brain beats random buttons and more skill wins more games |
 
 ## How to run
 
@@ -179,6 +182,7 @@ Project/                        Unity project
     22_BeatRunner/               Rhythm runner: onsets, tempo, courses from songs, synth
     23_GalleyRush/               Co-op kitchen: stations, orders, crew planning
     24_KartRacer/                Kart racing: circuits, drift boosts, items, rivals
+    25_Hoops/                    Street basketball: ballistic shots, rim, machine player
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

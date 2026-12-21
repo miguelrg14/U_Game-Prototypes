@@ -40,6 +40,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 22 ✅ | Corredor rítmico con tus canciones | Género (lista de ideas) | FFT propia, flujo espectral por bandas, tempo con peine de autocorrelación, recorrido desde la música |
 | 23 ✅ | Cocina cooperativa | Género (lista de ideas) | Plan de tareas compartido con el jugador, reservas, rutas que evitan el destino de los demás |
 | 24 ✅ | Carreras de karts | Género (lista de ideas) | Derrape con turbo por niveles, objetos según el puesto, proyección en perspectiva propia |
+| 25 ✅ | Baloncesto callejero | Género (lista de ideas) | Tiro balístico exacto con error por momento, distancia y defensa; aro y tablero sólidos |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -72,3 +73,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [22 · Beat Runner](22_BeatRunner.md)
 - [23 · Galley Rush](23_GalleyRush.md)
 - [24 · Kart Racer](24_KartRacer.md)
+- [25 · Hoops](25_Hoops.md)

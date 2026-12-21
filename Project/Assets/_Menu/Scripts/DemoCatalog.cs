@@ -251,6 +251,14 @@ namespace Prototypes.Menu
                 "Watch the sparks at the rear wheels: grey, blue, orange, pink, each a longer boost. A drifting driver laps two to " +
                 "three seconds faster than the same driver without it. The odds in the panel change as you move through the field.",
                 "The kart racing genre"),
+            new DemoInfo("25", "Hoops", "Street Basketball · Shots as Real Throws", Arcade,
+                "One on one in a cage. A shot is thrown along the exact arc to the hoop, then timing, distance and a hand in the face spoil it a little, and the rim and the backboard decide. Drive and dunk, pull up for three, steal the dribble or block the shot, against the machine or a friend.",
+                "HP_Hoops",
+                new[] { "A / D: run  ·  hold Space: jump and aim, let go at the top: shoot  ·  W: jump  ·  E: steal",
+                        "Second player: arrows, Enter, Right Shift  ·  P: autopilot  ·  R: new game" },
+                "The meter's marker follows your vertical speed: zero is the top of the jump. Run at the rim holding Space and the " +
+                "ball is dunked. The dribble can only be stolen while the ball is away from the hand and faces the thief.",
+                "The street basketball genre"),
 
 
         };
