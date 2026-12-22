@@ -48,6 +48,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 34 | Ruling by yes or no · a story in a text file · a city that remembers · census of Speakers | Yes, Speaker |
 | 35 | One minute to loot, then a shelter · route planning by beam search · what each thing is worth, measured | High Water |
 | 36 | Escape a hotel · routines and sight · planning through space and time · crafting | Late Checkout |
+| 37 | Evolution on an island · creature editor · procedural bodies and gaits · body search | Five Firsts |
 
 ## Earlier prototypes
 
@@ -105,6 +106,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A house of nine rooms from above, half of it under water, with a woman in a yellow coat running to the pantry](docs/media/35_high_water.png) | ![The attic cut open in the rain, a family of four with shelves of water and food, and an open diary with three answers](docs/media/35_high_water_attic.png) |
 | **36 · Late Checkout** | **36 · Late Checkout: lights out, and the porter's torch** |
 | ![A hotel floor seen from above with its walls cut low, a guest in an orange robe, the porter's cone of sight in the red hall and a dotted way that avoids it](docs/media/36_late_checkout.png) | ![The same hotel at night, with a porter's torch lighting the hall](docs/media/36_late_checkout_night.png) |
+| **37 · Five Firsts** | **37 · Five Firsts: the editor, by pulling the parts** |
+| ![A small creature in a nest of twigs, with striped long-necked creatures that have evolved by themselves among umbrella trees behind it](docs/media/37_five_firsts.png) | ![A round magenta creature with horns, thorns and fangs in the editor, with handles on its parts](docs/media/37_five_firsts_editor.png) |
 
 ## Highlights
 
@@ -144,6 +147,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Yes, Speaker (34).** A city on the back of a walking beast, one question a day and two answers. Beast, grain, people and coin must neither run dry nor run over, and every answer weighs more than the day before. The 68 questions and 11 endings are a text file with a small language of conditions, flags and promises that come due days later; its reader refuses a story with a loose end and names the line. A fallen Speaker leaves flags and promises to the next, and three endings need that memory. Four ways of answering play thousands of terms: a coin lasts 21 days, pleasing everybody 8, keeping the balance 75, and following the stories 63, of which 27 % end well.
 - **High Water (35).** The river comes in, and there is one minute to carry the house up to the attic: two arms with four places, slower with every load and every centimetre of water. Then the house floats away, and what was saved has to last. Food and water by the head, somebody on a door rowing to a roof, one thing in the diary each day, and three ways out that need different things. A beam search plans the minute, trips to the ladder included. What it aims for is measured, not guessed: a lab lives through the same attic with a thing and without it, with the same luck, and counts the people rescued. The tarp is worth 0.74 of a person, a tin of food almost nothing. Planning rescues 2.9 of the four, taking the best thing each time 2.7, and the nearest one 1.8.
 - **Late Checkout (36).** A hotel nobody checks out of. Six employees keep to timetables with rounds, cones of sight and doors that hide what is behind them; the guest goes through drawers, puts things together, and gets out by a tunnel, the front door or the terrace. Being seen only matters in the wrong place or doing the wrong thing. Without anybody to chase, the staff are a function of where they are, so the autopilot walks them 90 s ahead, marks which squares are watched each quarter of a second, and looks for the cheapest way through space and time, counting what comes after the errand too. It gets out 36 times out of 36 without ever being caught; taking the shortest way, it is walked back about once per escape by the tunnel or the terrace, and 16 times by the front door.
+- **Five Firsts (37).** Fourteen numbers make a body, and everything follows from them: what it reaches, how fast it runs and swims, how far it sees, and what it costs. Wild kinds pay the cost in hunger and change from parents to children with nobody choosing; yours is edited at the nest, by pulling its parts, to do five things that ask for different bodies. Where food hangs high the necks grow, and where there are hunters the eyes do. Each body is one skin worked out from a distance field, bends in the vertex shader, and puts its feet where they are needed. A search dreams up a body for each task, and the autopilot does all five.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -186,6 +190,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.YesSpeaker.Tests` | Mistakes in the story are said with their line; answers change what they say and promises come on their day; the city remembers when the Speaker is gone; the same seed is the same city; nothing is asked twice in a week; every question is heard, the good endings can be reached, and thinking lasts longer than a coin |
 | `Prototypes.HighWater.Tests` | Everything in sixty houses can be reached from the ladder; walls stop; load and water slow; the plan is kept by the legs; planning rescues more people than taking the nearest; nobody lives without water; the same house and luck are the same story; every way out is used and every answer does what it says; what things are worth is measured |
 | `Prototypes.LateCheckout.Tests` | Every room and drawer can be reached; every stay holds what each way out needs; nobody sees through walls or doors; the staff are where it was foreseen; foreseeing gets out unseen by every way and the shortest way does not; following the timetable, nobody minds; caught, everything goes back to its drawer; the same stay is the same escape |
+| `Prototypes.FiveFirsts.Tests` | Where food is high they grow tall, and where it is low they do not; with hunters, those who graze see further; the island never empties nor overflows; each first can be done with the matter there is, and no body does all; the pilot does all five; a body never costs more than there is; every skin is closed and symmetric; the same island lives the same life |
 
 ## How to run
 
@@ -243,6 +248,7 @@ Project/                        Unity project
     34_YesSpeaker/               Ruling by yes or no: story language with checks, promises, census of ways to answer
     35_HighWater/                One minute of looting, then days adrift: route planner, survival, worth of things
     36_LateCheckout/             Escape from a hotel: routines, cones of sight, planner in space and time
+    37_FiveFirsts/               Evolution, a creature editor and bodies made from a distance field
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

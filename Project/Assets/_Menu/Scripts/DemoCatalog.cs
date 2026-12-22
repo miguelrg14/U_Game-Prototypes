@@ -347,6 +347,14 @@ namespace Prototypes.Menu
                 "Being seen only matters where you should not be, or doing what you should not. Miss a meal and they all look further. " +
                 "The autopilot walks the staff ahead in its mind, a minute and a half of it, and looks for a way through space and time; the red dots are what will be watched in two seconds.",
                 "The routine and escape genre"),
+            new DemoInfo("37", "Five Firsts", "Evolution · A Creature Editor", Rivals,
+                "An island where bodies are tried out. Wild kinds change by themselves, from parents to children; yours you change by hand, at the nest, to do five things that nobody has done. Each asks for another body.",
+                "FF_FiveFirsts",
+                new[] { "WASD: walk  ·  Hold Space: eat, bite  ·  Tab: change the body, at the nest, by pulling its parts",
+                        "Right button: look around  ·  Wheel: distance  ·  Hold T: let time run  ·  P: autopilot  ·  N: another island" },
+                "The bars on top say how ready this body is for each thing. Nobody chooses who does well among the wild ones: whoever eats enough leaves children nearly like them, " +
+                "and the chart shows where that leads. The lab lives the same start on three islands.",
+                "The evolution genre"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
