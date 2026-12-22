@@ -10,38 +10,38 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 ## Demos
 
-| # | Technique | Demo | Status |
-|---|-----------|------|--------|
-| 01 | Complete game loop · difficulty ramp · bot playtest | First game | ✅ |
-| 02 | Spherical gravity · great circles · 1/r² jumps | Tiny planet | ✅ |
-| 03 | Time management · BFS paths · scheduling policies measured | Chore rush | ✅ |
-| 04 | 2.5D combat · tile collisions · coyote time · attack frames | Blade platformer | ✅ |
-| 05 | Momentum · quadratic drag · ballast · currents · air | Deep dive | ✅ |
-| 06 | Wave spawner · closed-form flight paths · dodging bot | Paperplanes | ✅ |
-| 07 | Grip limit · racing line · braking points · AI drivers | Racing | ✅ |
-| 08 | RTS: harvesting queue · vision matrix · unit state machines · AI commander | Skirmish | ✅ |
-| 09 | One-button flight · tree search over flap patterns | Updraft | ✅ |
-| 10 | Fixed shooter · march that speeds up · crumbling walls | Hive Siege | ✅ |
-| 11 | Falling blocks · bag of seven · kicks · lock delay · weighted bot | Blockfall | ✅ |
-| 12 | Bat and ball · aim by contact point · swept collisions · power-ups | Shatterwall | ✅ |
-| 13 | Endless runner · held jumps · gaps set by time | Dune Dash | ✅ |
-| 14 | Chess and checkers · every rule · perft · alpha-beta with quiescence | Board Games | ✅ |
-| 15 | Patience · exact undo · depth-first solver with safe moves | Solitaire | ✅ |
-| 16 | Stacked tile pairs · deals made backwards · solver with restarts | Tile Match | ✅ |
-| 17 | Sliding tiles · solvability parity · IDA* with linear conflicts | Slide Puzzle | ✅ |
-| 18 | Visual novel base · own script language · path checker · save and load | Story Engine | ✅ |
-| 19 | Auto-battler · shared pool · merges into stars · traits · hex fights · machine rival | Auto Battler | ✅ |
-| 20 | Turn-based tactics · terrain cost and cover · counterattacks · threat-aware AI | Grid Tactics | ✅ |
-| 21 | Fighting game · frame data · motion inputs · guard heights · combos · reaction-limited AI | Brawler | ✅ |
-| 22 | Rhythm runner · spectral-flux onsets · tempo and beat phase · courses from your own songs | Beat Runner | ✅ |
-| 23 | Co-op kitchen · job planning shared with the player · paths around moving cooks | Galley Rush | ✅ |
-| 24 | Kart racing · drift boosts · items weighted by place · own perspective projection | Kart Racer | ✅ |
-| 25 | Street basketball · shots as real throws · solid rim and backboard | Hoops | ✅ |
-| 26 | Team football · passing lanes · pitch control | Five a Side | ✅ |
-| 27 | Blocks · greedy meshing · flooded light | Voxel Sandbox | ✅ |
-| 28 | Third-person adventure · locks and keys · lock-on combat | Ruins Quest | ✅ |
-| 29 | First-person horror · a hunter that guesses | Night Shift | ✅ |
-| 30 | First-person shooter · robots that fight as a squad | Arena Breach | ✅ |
+| # | Technique | Demo |
+|---|-----------|------|
+| 01 | Complete game loop · difficulty ramp · bot playtest | First game |
+| 02 | Spherical gravity · great circles · 1/r² jumps | Tiny planet |
+| 03 | Time management · BFS paths · scheduling policies measured | Chore rush |
+| 04 | 2.5D combat · tile collisions · coyote time · attack frames | Blade platformer |
+| 05 | Momentum · quadratic drag · ballast · currents · air | Deep dive |
+| 06 | Wave spawner · closed-form flight paths · dodging bot | Paperplanes |
+| 07 | Grip limit · racing line · braking points · AI drivers | Racing |
+| 08 | RTS: harvesting queue · vision matrix · unit state machines · AI commander | Skirmish |
+| 09 | One-button flight · tree search over flap patterns | Updraft |
+| 10 | Fixed shooter · march that speeds up · crumbling walls | Hive Siege |
+| 11 | Falling blocks · bag of seven · kicks · lock delay · weighted bot | Blockfall |
+| 12 | Bat and ball · aim by contact point · swept collisions · power-ups | Shatterwall |
+| 13 | Endless runner · held jumps · gaps set by time | Dune Dash |
+| 14 | Chess and checkers · every rule · perft · alpha-beta with quiescence | Board Games |
+| 15 | Patience · exact undo · depth-first solver with safe moves | Solitaire |
+| 16 | Stacked tile pairs · deals made backwards · solver with restarts | Tile Match |
+| 17 | Sliding tiles · solvability parity · IDA* with linear conflicts | Slide Puzzle |
+| 18 | Visual novel base · own script language · path checker · save and load | Story Engine |
+| 19 | Auto-battler · shared pool · merges into stars · traits · hex fights · machine rival | Auto Battler |
+| 20 | Turn-based tactics · terrain cost and cover · counterattacks · threat-aware AI | Grid Tactics |
+| 21 | Fighting game · frame data · motion inputs · guard heights · combos · reaction-limited AI | Brawler |
+| 22 | Rhythm runner · spectral-flux onsets · tempo and beat phase · courses from your own songs | Beat Runner |
+| 23 | Co-op kitchen · job planning shared with the player · paths around moving cooks | Galley Rush |
+| 24 | Kart racing · drift boosts · items weighted by place · own perspective projection | Kart Racer |
+| 25 | Street basketball · shots as real throws · solid rim and backboard | Hoops |
+| 26 | Team football · passing lanes · pitch control | Five a Side |
+| 27 | Blocks · greedy meshing · flooded light | Voxel Sandbox |
+| 28 | Third-person adventure · locks and keys · lock-on combat | Ruins Quest |
+| 29 | First-person horror · a hunter that guesses | Night Shift |
+| 30 | First-person shooter · robots that fight as a squad | Arena Breach |
 
 ## Earlier prototypes
 
