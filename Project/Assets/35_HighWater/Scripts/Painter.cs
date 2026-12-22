@@ -13,7 +13,7 @@ namespace Prototypes.HighWater
         Vector2 pivot;
         float cs = 1f, sn, scale = 1f;
 
-        public static Color C(byte r, byte g, byte b, byte a = 255) => ((Color)new Color32(r, g, b, a)).linear;
+        public static Color C(byte r, byte g, byte b, byte a = 255) => new Color32(r, g, b, a);
         public static Color Faded(Color c, float a) { c.a *= a; return c; }
 
         public static readonly Color Ink = C(40, 36, 48), Paper = C(244, 234, 212), Wood = C(156, 110, 74), Steel = C(176, 186, 196), Red = C(206, 78, 64), Gold = C(238, 188, 88), Blue = C(92, 156, 204), Green = C(112, 164, 98);

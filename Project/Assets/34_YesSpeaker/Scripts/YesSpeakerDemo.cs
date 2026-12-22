@@ -13,7 +13,7 @@ namespace Prototypes.YesSpeaker
     {
         struct Words { public Vector2 At, Size; public string Text; public float Tall; public Color Ink; public TextAnchor Anchor; public bool Bold; }
 
-        static Color C(byte r, byte g, byte b, byte a = 255) => ((Color)new Color32(r, g, b, a)).linear;
+        static Color C(byte r, byte g, byte b, byte a = 255) => new Color32(r, g, b, a);
         static Color Faded(Color c, float a) { c.a = a; return c; }
 
         static readonly Color Paper = C(243, 232, 208), Ink = C(48, 40, 48), Gold = C(240, 190, 90), Red = C(214, 84, 70), Green = C(112, 176, 96), Night = C(22, 22, 34);

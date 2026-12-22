@@ -777,7 +777,7 @@ namespace Prototypes.HighWater
                     var bar = new Rect(r.x + 100f * s, r.y + 3f * s, r.width - 150f * s, r.height - 6f * s);
                     GUI.color = new Color(1f, 1f, 1f, 0.08f);
                     GUI.DrawTexture(bar, Texture2D.whiteTexture);
-                    GUI.color = Blue.gamma;
+                    GUI.color = Blue;
                     GUI.DrawTexture(new Rect(bar.x, bar.y, bar.width * worth / most, bar.height), Texture2D.whiteTexture);
                     GUI.color = Color.white;
                     GUI.Label(new Rect(bar.xMax + 4f * s, r.y - 3f * s, 46f * s, r.height + 6f * s), $"{worth:0.00}", LabSkin.Label(13, s, FontStyle.Bold, Color.white, TextAnchor.MiddleRight));

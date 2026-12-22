@@ -44,6 +44,20 @@ namespace Prototypes.Shared
             }
         }
 
+        static Material frontMaterial;
+
+        static Material FrontMaterial
+        {
+            get
+            {
+                if (frontMaterial != null) return frontMaterial;
+                if (OverlayMaterial == null) return null;
+                frontMaterial = new Material(OverlayMaterial) { hideFlags = HideFlags.HideAndDontSave };
+                frontMaterial.renderQueue = OverlayMaterial.renderQueue + 100;
+                return frontMaterial;
+            }
+        }
+
         readonly Mesh mesh;
         readonly List<Vector3> vertices = new List<Vector3>();
         readonly List<Color32> colors = new List<Color32>();
@@ -55,6 +69,9 @@ namespace Prototypes.Shared
 
         /// <summary> Layer the batch renders on </summary>
         public int Layer = 0;
+
+        /// <summary> Drawn last and over everything, for what goes on the glass of the camera </summary>
+        public bool Front;
 
         public ShapeBatch()
         {
@@ -247,7 +264,7 @@ namespace Prototypes.Shared
         /// <summary> Uploads the shapes and queues them for every camera this frame </summary>
         public void Render()
         {
-            var mat = Material;
+            var mat = Front ? FrontMaterial : Material;
             if (mat == null) return;
 
             mesh.Clear();

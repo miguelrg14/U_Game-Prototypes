@@ -339,6 +339,14 @@ namespace Prototypes.Menu
                 "You have two arms and four places in them, and the more you carry the slower you go. There are three ways out, and each needs other things: the hills, a boat called by radio, an engine in the sky. " +
                 "The autopilot plans the whole minute, and the lab in the panel says what each thing was worth.",
                 "The scavenge and survive genre"),
+            new DemoInfo("36", "Late Checkout", "A Timetable · Three Ways Out", Rivals,
+                "A hotel with excellent service and no way of leaving. The staff keep to their rounds and the guests to the timetable; you go through the drawers, put things together, and get out by the cellar, the front door or the terrace.",
+                "LC_LateCheckout",
+                new[] { "WASD: walk  ·  Hold E: look inside, work  ·  C: put together  ·  U: uniform  ·  V: what they see",
+                        "Hold T: let time run  ·  Wheel: distance  ·  P: autopilot  ·  N: another stay" },
+                "Being seen only matters where you should not be, or doing what you should not. Miss a meal and they all look further. " +
+                "The autopilot walks the staff ahead in its mind, a minute and a half of it, and looks for a way through space and time; the red dots are what will be watched in two seconds.",
+                "The routine and escape genre"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
