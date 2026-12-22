@@ -107,5 +107,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/33_BorrowedTime/Scenes/BT_BorrowedTime.unity
     guid: c0ba480c9c9f2884ab43f1976c616179
+  - enabled: 1
+    path: Assets/34_YesSpeaker/Scenes/YS_YesSpeaker.unity
+    guid: 5e8e52a3d6a2d6345ba0f4194c639ad1
+  - enabled: 1
+    path: Assets/35_HighWater/Scenes/HW_HighWater.unity
+    guid: f86337a61b6bf584ba0405c7c02131eb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

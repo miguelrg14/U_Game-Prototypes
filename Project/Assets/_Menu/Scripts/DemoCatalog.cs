@@ -331,6 +331,14 @@ namespace Prototypes.Menu
                 "The dots under the four pictures say how much an answer will change, never which way. Some answers are promises, and the ribbon says when they come due, for you or for whoever comes next. " +
                 "Losing is part of it: three of the eleven endings can only be reached by a city with a memory.",
                 "The narrative card swiping genre"),
+            new DemoInfo("35", "High Water", "One Minute · Many Days", Action,
+                "The river is over the wall. In one minute, carry what you can to the attic: water, tools, your family. Then the house floats away, and you live on what you saved, one page of the diary at a time.",
+                "HW_HighWater",
+                new[] { "WASD: run  ·  Space or click: grab, and climb the ladder  ·  P: autopilot  ·  N: another house",
+                        "In the attic, click under each person: water, food, medicine, take the door  ·  1-3: answer  ·  Enter: next day" },
+                "You have two arms and four places in them, and the more you carry the slower you go. There are three ways out, and each needs other things: the hills, a boat called by radio, an engine in the sky. " +
+                "The autopilot plans the whole minute, and the lab in the panel says what each thing was worth.",
+                "The scavenge and survive genre"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

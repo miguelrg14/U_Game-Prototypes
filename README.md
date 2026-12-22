@@ -46,6 +46,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 32 | Tower defence · flow field that towers change · a beam you aim | Keep the Light |
 | 33 | Deck builder · cards that cost time · search over the hand · balance lab | Borrowed Time |
 | 34 | Ruling by yes or no · a story in a text file · a city that remembers · census of Speakers | Yes, Speaker |
+| 35 | One minute to loot, then a shelter · route planning by beam search · what each thing is worth, measured | High Water |
 
 ## Earlier prototypes
 
@@ -99,6 +100,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A clockmaker with a lamp facing a giant clock face, three cards in hand and a clock of ticks on top](docs/media/33_borrowed_time.png) | ![Three cards to choose from, with a chart of how often each card was in a winning deck](docs/media/33_borrowed_time_cards.png) |
 | **34 · Yes, Speaker** | **34 · Yes, Speaker: the end of a term, and the census** |
 | ![A city with a mill and a great tree on the back of a long six-legged beast crossing a desert, and a card with a red-bearded man leaning to the right](docs/media/34_yes_speaker.png) | ![The end of a Speaker told on a dark card, with a table of how long each way of answering lasts](docs/media/34_yes_speaker_end.png) |
+| **35 · High Water** | **35 · High Water: day 14, and what each thing is worth** |
+| ![A house of nine rooms from above, half of it under water, with a woman in a yellow coat running to the pantry](docs/media/35_high_water.png) | ![The attic cut open in the rain, a family of four with shelves of water and food, and an open diary with three answers](docs/media/35_high_water_attic.png) |
 
 ## Highlights
 
@@ -136,6 +139,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Keep the Light (32).** Twenty waves come out of the sea to put out a lighthouse. Towers stand in the way, so the player draws the path: one Dijkstra field from the light tells every cell where to go next, and a tower that would shut anybody in is refused. The lamp follows the mouse, and what it lights takes 1.5 times the damage. Armour takes a fixed part of each blow, lightning is double on the wet, a lens burns more the longer it holds one. An autopilot that weighs how much of the way a tower would reach and how much longer it would make it saves 21 of 24 nights in a rough sea; without moving the lamp 17, without lengthening the way 16, with harpoons alone 2 of 12.
 - **Borrowed Time (33).** A deck builder with no turns and no energy: each card costs ticks, and whoever comes due on the clock meanwhile acts. Cards are only numbers; their text, picture, rules and worth to the machine all come from them. The machine tries every order of its hand on copies whose pile is face down, and gets to the top on 73 % of climbs, against 8 % looking one card ahead and 3 % at random. A lab inside the demo plays hundreds of climbs taking any card and shows how often each was in a winning deck; with it the spread between the best and worst card went from 44–70 % to 52–65 %.
 - **Yes, Speaker (34).** A city on the back of a walking beast, one question a day and two answers. Beast, grain, people and coin must neither run dry nor run over, and every answer weighs more than the day before. The 68 questions and 11 endings are a text file with a small language of conditions, flags and promises that come due days later; its reader refuses a story with a loose end and names the line. A fallen Speaker leaves flags and promises to the next, and three endings need that memory. Four ways of answering play thousands of terms: a coin lasts 21 days, pleasing everybody 8, keeping the balance 75, and following the stories 63, of which 27 % end well.
+- **High Water (35).** The river comes in, and there is one minute to carry the house up to the attic: two arms with four places, slower with every load and every centimetre of water. Then the house floats away, and what was saved has to last. Food and water by the head, somebody on a door rowing to a roof, one thing in the diary each day, and three ways out that need different things. A beam search plans the minute, trips to the ladder included. What it aims for is measured, not guessed: a lab lives through the same attic with a thing and without it, with the same luck, and counts the people rescued. The tarp is worth 0.74 of a person, a tin of food almost nothing. Planning rescues 2.9 of the four, taking the best thing each time 2.7, and the nearest one 1.8.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -176,6 +180,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.KeepTheLight.Tests` | Every shore has a way as long as the field says; two thousand towers at random never close it; nobody is shut in; selling puts the way back; armour stops small blows and not fire; the wet and the lit are hurt more; a brood leaves four young; no towers, no dawn; the autopilot keeps calm nights |
 | `Prototypes.BorrowedTime.Tests` | A card costs time and they spend it; who dies first does not act; guard goes with the hand; delays and counters; rust and burn; cards played once do not come back; copies do not know the pile; every card gets better; ways on the map reach the top and never cross; the same seed is the same climb; thinking ahead wins |
 | `Prototypes.YesSpeaker.Tests` | Mistakes in the story are said with their line; answers change what they say and promises come on their day; the city remembers when the Speaker is gone; the same seed is the same city; nothing is asked twice in a week; every question is heard, the good endings can be reached, and thinking lasts longer than a coin |
+| `Prototypes.HighWater.Tests` | Everything in sixty houses can be reached from the ladder; walls stop; load and water slow; the plan is kept by the legs; planning rescues more people than taking the nearest; nobody lives without water; the same house and luck are the same story; every way out is used and every answer does what it says; what things are worth is measured |
 
 ## How to run
 
@@ -231,6 +236,7 @@ Project/                        Unity project
     32_KeepTheLight/             Tower defence: flow field, towers that shape the way, a beam to aim
     33_BorrowedTime/             Deck builder: a clock instead of turns, search over the hand, balance lab
     34_YesSpeaker/               Ruling by yes or no: story language with checks, promises, census of ways to answer
+    35_HighWater/                One minute of looting, then days adrift: route planner, survival, worth of things
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
