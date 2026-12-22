@@ -323,8 +323,14 @@ namespace Prototypes.Menu
                 "Rest the mouse on a card: the clock on top shows how far it would go and who would act before it is done. A tap that puts a blow off by two ticks is often worth more than a guard. " +
                 "Then press Measure and see which cards the best decks had.",
                 "The deck building genre"),
-
-
+            new DemoInfo("34", "Yes, Speaker", "A Question a Day · Two Answers", Table,
+                "A city lives on the back of a beast that never stops walking, and you speak for all of them. One question a day, two answers, and four things that must neither run dry nor run over. When a Speaker falls the city goes on, and remembers.",
+                "YS_YesSpeaker",
+                new[] { "Lean to one side to see an answer, click to give it  ·  A, D or arrows: answer at once",
+                        "P: autopilot  ·  N: another city" },
+                "The dots under the four pictures say how much an answer will change, never which way. Some answers are promises, and the ribbon says when they come due, for you or for whoever comes next. " +
+                "Losing is part of it: three of the eleven endings can only be reached by a city with a memory.",
+                "The narrative card swiping genre"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

@@ -49,6 +49,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 31 | Vigilancia nocturna | Género (lista de ideas) | Cuatro criaturas con un sentido cada una, generador con límite de carga, cámaras, piloto que solo sabe lo que ve |
 | 32 | Defensa con torres | Género (lista de ideas) | Campo de distancias que las torres cambian, faro que se apunta, piloto que mide cada celda |
 | 33 | Mazo que crece | Género (lista de ideas) | Cartas que cuestan tiempo, búsqueda en toda la mano, laboratorio para equilibrar |
+| 34 | Gobernar con dos respuestas | Género (petición) | Historia en un texto con condiciones y promesas, ciudad con memoria, censo de formas de responder |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -90,3 +91,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [31 · Polar Watch](31_PolarWatch.md)
 - [32 · Keep the Light](32_KeepTheLight.md)
 - [33 · Borrowed Time](33_BorrowedTime.md)
+- [34 · Yes, Speaker](34_YesSpeaker.md)

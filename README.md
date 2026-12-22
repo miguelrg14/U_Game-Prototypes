@@ -45,6 +45,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 31 | Night survival · four senses · one generator | Polar Watch |
 | 32 | Tower defence · flow field that towers change · a beam you aim | Keep the Light |
 | 33 | Deck builder · cards that cost time · search over the hand · balance lab | Borrowed Time |
+| 34 | Ruling by yes or no · a story in a text file · a city that remembers · census of Speakers | Yes, Speaker |
 
 ## Earlier prototypes
 
@@ -96,6 +97,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A lighthouse beam across a dark shore, with creatures walking into a cluster of towers](docs/media/32_keep_the_light.png) | ![Twenty-two towers late in the night, one of them chosen, lightning jumping along a line of mites](docs/media/32_keep_the_light_late.png) |
 | **33 · Borrowed Time** | **33 · Borrowed Time: a new card, and the balance lab** |
 | ![A clockmaker with a lamp facing a giant clock face, three cards in hand and a clock of ticks on top](docs/media/33_borrowed_time.png) | ![Three cards to choose from, with a chart of how often each card was in a winning deck](docs/media/33_borrowed_time_cards.png) |
+| **34 · Yes, Speaker** | **34 · Yes, Speaker: the end of a term, and the census** |
+| ![A city with a mill and a great tree on the back of a long six-legged beast crossing a desert, and a card with a red-bearded man leaning to the right](docs/media/34_yes_speaker.png) | ![The end of a Speaker told on a dark card, with a table of how long each way of answering lasts](docs/media/34_yes_speaker_end.png) |
 
 ## Highlights
 
@@ -132,6 +135,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Polar Watch (31).** A night at the controls of a polar station. Four things came out of the ice and each follows one sense: Rime moves only while no camera shows it, Lantern goes to the nearest lit lamp and breaks it, Echo to the last loud noise, Thaw to warmth. Hatches, lamps, heater and screen share a generator with a load limit and a night's worth of fuel; shutting all three hatches trips it. A hatch bangs when it shuts, a lamp only lures until it is broken, and without the heater the night is lost to the cold, so every answer costs something. An autopilot that reads only the camera it is looking through and the scratching at the hatches reaches dawn on 195 of 200 nights with about 11 % of the fuel left; one that just slams the scratched hatch, on 26, and never after the second night.
 - **Keep the Light (32).** Twenty waves come out of the sea to put out a lighthouse. Towers stand in the way, so the player draws the path: one Dijkstra field from the light tells every cell where to go next, and a tower that would shut anybody in is refused. The lamp follows the mouse, and what it lights takes 1.5 times the damage. Armour takes a fixed part of each blow, lightning is double on the wet, a lens burns more the longer it holds one. An autopilot that weighs how much of the way a tower would reach and how much longer it would make it saves 21 of 24 nights in a rough sea; without moving the lamp 17, without lengthening the way 16, with harpoons alone 2 of 12.
 - **Borrowed Time (33).** A deck builder with no turns and no energy: each card costs ticks, and whoever comes due on the clock meanwhile acts. Cards are only numbers; their text, picture, rules and worth to the machine all come from them. The machine tries every order of its hand on copies whose pile is face down, and gets to the top on 73 % of climbs, against 8 % looking one card ahead and 3 % at random. A lab inside the demo plays hundreds of climbs taking any card and shows how often each was in a winning deck; with it the spread between the best and worst card went from 44–70 % to 52–65 %.
+- **Yes, Speaker (34).** A city on the back of a walking beast, one question a day and two answers. Beast, grain, people and coin must neither run dry nor run over, and every answer weighs more than the day before. The 68 questions and 11 endings are a text file with a small language of conditions, flags and promises that come due days later; its reader refuses a story with a loose end and names the line. A fallen Speaker leaves flags and promises to the next, and three endings need that memory. Four ways of answering play thousands of terms: a coin lasts 21 days, pleasing everybody 8, keeping the balance 75, and following the stories 63, of which 27 % end well.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -171,6 +175,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.PolarWatch.Tests` | Every room is reached and seen by its camera; Rime stands still while watched; Lantern leaves a hatch for a lamp and breaks it; Echo follows the speaker; Thaw backs away from the cold; a shut hatch holds; too much load trips the generator; no heat, no dawn; a night replays the same; knowing what each one wants pays off |
 | `Prototypes.KeepTheLight.Tests` | Every shore has a way as long as the field says; two thousand towers at random never close it; nobody is shut in; selling puts the way back; armour stops small blows and not fire; the wet and the lit are hurt more; a brood leaves four young; no towers, no dawn; the autopilot keeps calm nights |
 | `Prototypes.BorrowedTime.Tests` | A card costs time and they spend it; who dies first does not act; guard goes with the hand; delays and counters; rust and burn; cards played once do not come back; copies do not know the pile; every card gets better; ways on the map reach the top and never cross; the same seed is the same climb; thinking ahead wins |
+| `Prototypes.YesSpeaker.Tests` | Mistakes in the story are said with their line; answers change what they say and promises come on their day; the city remembers when the Speaker is gone; the same seed is the same city; nothing is asked twice in a week; every question is heard, the good endings can be reached, and thinking lasts longer than a coin |
 
 ## How to run
 
@@ -225,6 +230,7 @@ Project/                        Unity project
     31_PolarWatch/               Night survival: senses over a graph of rooms, load and fuel, camera feeds
     32_KeepTheLight/             Tower defence: flow field, towers that shape the way, a beam to aim
     33_BorrowedTime/             Deck builder: a clock instead of turns, search over the hand, balance lab
+    34_YesSpeaker/               Ruling by yes or no: story language with checks, promises, census of ways to answer
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)

@@ -1,0 +1,312 @@
+# Yes, Speaker: every question the city can ask.
+#
+# @name  who  | when it can come up | how likely
+# what they say
+# < what the left answer says : what it does
+# > what the right answer says : what it does
+#
+# When:  grain<30  people>70  day>10  term>1  land=desert  flag  !flag  once  called (only when something asks for it)
+# What:  beast+10  grain-5  people+5  coin-10  set flag  clear flag  next card  promise card days  go land  end ending
+
+# ── The first day ──
+@welcome Pathfinder | called | 1
+The old Speaker is gone, and the Strider will not wait. Four things keep this city on its back: the beast, the grain, the people and the coin. Let none run dry, and let none run over.
+< I will do my best : beast+2
+> How hard can it be : people+2
+@welcome_again Pathfinder | called | 1
+Another Speaker, then. The city remembers what the last one did, even if you do not. Which stories shall we tell about them?
+< The kind ones : people+6 coin-3
+> The true ones : coin+5 people-3
+
+# ── Where to walk ──
+@way_forest Pathfinder | day>5; !land=forest; !asked_way | 3
+I smell pines to the west. Good soil on the wind, but the branches scratch the houses on the edge.
+< To the pines : go forest beast+4 set asked_way
+> Straight on : set asked_way coin+3
+@way_desert Pathfinder | day>5; !land=desert; !asked_way | 3
+The short way is across the white sands. Traders love it. Bellies do not.
+< Across the sands : go desert coin+6 set asked_way
+> Not that way : set asked_way people+3
+@way_marsh Pathfinder | day>5; !land=marsh; !asked_way | 3
+There is marsh ahead: mud for the beast's sore feet, and flies for us.
+< Through the mud : go marsh beast+8 people-4 set asked_way
+> Around it : set asked_way beast-4
+@way_snow Pathfinder | day>5; !land=snow; !asked_way | 2
+The high pass is open. Nobody follows us up there, and nobody sells us anything either.
+< Up we go : go snow people+4 coin-5 set asked_way
+> Too cold : set asked_way
+@way_again Pathfinder | asked_way | 3
+The Strider slows down at a fork and looks back at you. I think it is asking.
+< Let it choose : beast+8 coin-5 clear asked_way
+> You choose for it : beast-6 coin+6 clear asked_way
+
+# ── The Drover, who looks after the beast ──
+@sores Drover | beast<60 | 2
+It has sores under the market. If we moved the stalls off for a week, they would close.
+< Move the stalls : beast+14 coin-10
+> It has thick skin : beast-10 coin+4
+@song Drover | beast<75 | 2
+It walks better when we sing to it at night. The people on the north side say they cannot sleep.
+< Sing : beast+10 people-7
+> Let them sleep : beast-6 people+6
+@fast Drover | beast>65 | 2
+It is in such good spirits that it has started to run. Things are falling off.
+< Rein it in : beast-14 people+4
+> What a view : beast+6 grain-9 people+5
+@gallop Drover | beast>80 | 4
+It wants to roll on its back, Speaker. We are on its back.
+< Weigh it down with stones : beast-18 coin-6
+> Tickle its ear : beast-9
+@tooth Drover | once; day>8 | 2
+A tooth has come loose, tall as a house. The carvers' guild would pay for it. It hurts the poor thing.
+< Pull it and sell it : coin+16 beast-12 set tooth
+> Pull it and bury it : beast+10 coin-4
+@tooth_back Drover | tooth; once | 3
+It keeps turning its head towards the tooth in the guild's hall. It cannot walk straight like that.
+< Buy it back : coin-14 beast+14 clear tooth
+> Hang a curtain : beast-8
+@calf Drover | once; term>1; beast>40 | 3
+Speaker, it is not sick. It is heavy. There will be a calf by autumn.
+< Tell everyone : people+12 set calf promise birth 9
+> Tell no one : set calf set secret promise birth 9
+@birth Drover | called | 1
+It is lying down. The calf comes tonight. If we all get off, it has room. If we stay, we keep our roofs.
+< Everybody off : beast+16 people-8 grain-8 set grown
+> Hold on tight : beast-20 people+4 set grown
+
+# ── The Miller, who counts the grain ──
+@harvest Miller | grain<65; !land=desert | 4
+The gardens on the back are ripe. I need hands for three days, and I would take them from the guild's workshops.
+< Take them : grain+17 coin-8
+> Only volunteers : grain+9
+@weevils Miller | grain>45 | 2
+Weevils in the big store. We could burn that part, or sift it and say nothing.
+< Burn it : grain-14 people+3
+> Sift it : grain-4 people-9
+@full Miller | grain>70 | 4
+The stores are so full that the floor bends, and the rats have a mayor. I would like to sell.
+< Sell it : grain-16 coin+12
+> Throw a feast : grain-18 people+12
+@empty Miller | grain<30 | 4
+I swept the floor of the store this morning, and I kept what I swept.
+< Buy at any price : grain+20 coin-14
+> Half rations : grain+12 people-13
+@bread Miller | - | 2
+The guild asks for white bread. White bread takes twice the grain.
+< White bread : grain-6 coin+8
+> Everyone eats the same : coin-6 people+6
+@seed Miller | once; day>6 | 2
+I found a bag of seeds nobody knows. My grandmother would have known.
+< Plant them : grain-3 promise tree 10
+> Grind them : grain+7
+@tree Miller | called | 1
+The unknown seeds came up. It is a tree, it is already taller than the mill, and its roots go down into the beast.
+< Cut it down : beast+6 people-7
+> Let it grow : beast-9 grain+10 people+8 set tree
+@tree_fruit Miller | tree; once | 3
+The tree gave fruit. Whoever eats one dreams of the ground, of staying in one place.
+< Share them out : grain+10 people+7 set dreams
+> Burn the fruit : people-8 beast+6
+
+# ── The Weigher, who minds the coin ──
+@tax Weigher | coin<65 | 3
+Everyone wants bridges, and nobody wants to pay for them. A small tax. They will hardly notice.
+< Raise it : coin+13 people-11
+> Not this month : coin-5 people+4
+@rich Weigher | coin>70 | 4
+We have so much that we have begun to lend it to ourselves. It would be wise to spend some before somebody asks why.
+< Pave the streets : coin-16 people+8 beast-5
+> Fill the stores : coin-15 grain+12
+@poor Weigher | coin<30 | 4
+I have paid the guards with buttons. Good buttons, but they have begun to look at them.
+< Sell some grain : coin+15 grain-14
+> Borrow from the traders : coin+20 promise debt 8
+@debt Weigher | called | 1
+The traders are here about the money. They brought scales, and a cousin.
+< Pay them back : coin-22
+> Invite them to dinner : coin-6 people-8 grain-7 set enemies
+@toll Weigher | - | 2
+Three carts want to ride with us as far as the next city. They pay well. They have not said what is in the crates.
+< Let them on : coin+10 promise crates 4
+> Let them walk : coin-3 people+3
+@crates Weigher | called | 1
+The crates were open this morning. There were birds in them, thousands. They have eaten what they could and they are nesting in the beast's ears.
+< Net them : beast+8 coin-7 grain-6
+> They sing well : people+9 beast-10 grain-7
+@coinage Weigher | once; term>1 | 2
+New coins, Speaker? With your face on them, of course. Which side do you prefer?
+< The left : coin+8 people-6
+> The beast's face : beast+4 people+6 coin-4
+
+# ── The Midwife, who speaks for the people ──
+@births Midwife | people>35 | 2
+Eleven babies this week. It is the walking, I think. We need more room, and there is only room on the neck.
+< Build on the neck : people+9 beast-9
+> Two families to a house : people-7 beast+3
+@crowd Midwife | people>70 | 4
+We are so many that people sleep in turns. If they lean over to the same side, we all fall.
+< Found a village below : people-18 grain-6 coin+5 set village
+> Lower the walls : people-9 beast-6
+@sick Midwife | - | 2
+A cough is going from house to house. I would close the market for a few days.
+< Close it : coin-10 people+8
+> Keep it open : people-11 coin+4
+@leaving Midwife | people<30 | 4
+Families are climbing down at night. In the morning one sees the ropes.
+< Give them a reason to stay : people+15 grain-9 coin-6
+> Pull up the ropes : people+7 beast-4 set ropes
+@school Midwife | once; people>30 | 2
+The children ask where we are going. I told them to ask you.
+< Build a school : coin-9 people+10 set school
+> Say: forward : people-3
+@school_map Child | school; once; day>12 | 3
+We drew where we have been, all of us together. It is a circle. Did you know it was a circle?
+< Everybody should know : people-8 beast+5 set circle
+> That is a fine drawing : people+4 set circle
+@wedding Midwife | day>4 | 1
+A guild boy and a drover's girl want to marry. Neither family will sit at the same table. They ask you to be the table.
+< Marry them : people+8 coin-5 beast+3
+> Not my business : people-6 coin+3
+
+# ── The Captain ──
+@riders Captain | !land=snow | 2
+Riders behind us. They keep their distance, which is what worries me.
+< Send them bread : grain-8 people+4
+> Double the guard : coin-9 people-3
+@riders_near Captain | enemies; once | 4
+The traders' cousins are climbing up the tail. All of them seem to be cousins.
+< Shake the tail : beast-12 coin+4
+> Meet them on the stairs : people-12 coin+6
+@thief Captain | - | 2
+We caught a boy with a loaf under his shirt. The guild wants an example. He is nine.
+< He works for the miller now : grain+4 people+6 coin-5
+> The law is the law : people-10 coin+6
+@village_help Captain | village; once | 3
+Smoke from the village we left below. They light it on purpose. They want us to turn round.
+< Turn round : coin-8 beast-7 people+14
+> Keep walking : people-13 beast+3
+@ropes_cut Captain | ropes; once | 3
+Somebody cut the big rope, the one we pulled up. They left a note. It says: you go first.
+< Put the ropes back : people+10 clear ropes
+> Search the houses : people-13 coin+4
+
+# ── The Listener, who puts an ear to the beast ──
+@listen Listener | - | 2
+I slept with my ear on its neck. It says you are doing well. It also says to stop hammering.
+< Quiet for a week : beast+10 coin-9
+> Did it say please? : beast-6 people+4
+@temple Listener | once; day>5 | 2
+We ought to have a proper place to listen from. Not large. Only tall.
+< Build it : coin-12 people+7 beast+5 set temple
+> Listen from your house : people-5
+@temple_word Listener | temple; once | 3
+Those who come to the temple have begun to do what the beast says and not what you say. I thought that you should hear it from me.
+< Come and listen with me : people+9 coin-6
+> Close it at noon : people-10 coin+5 clear temple
+@bones Listener | land=desert; once | 4
+There are bones under the sand, large ones. It stopped and touched them with its foot. It knew them.
+< Wait until it wants to go : beast+14 grain-12
+> We have no water, go : beast-15 grain+3
+@lake Listener | land=marsh; once | 4
+It is kneeling to drink. It has not knelt since my mother was a child. Everything slides towards the head.
+< Let it drink : beast+13 people-9
+> Get it up : beast-12 people+3
+@cold Midwife | land=snow | 3
+The north side woke up with ice inside the windows. The mill has the only big fire.
+< Everyone to the mill : grain-9 people+10
+> Hand out blankets : coin-9 people+5
+@branches Drover | land=forest | 3
+A branch took off the baker's roof, and left a nest with three eggs in its place.
+< Leave the nest : people+5 coin-5
+> Omelette for the baker : grain+5 beast-6
+@nuts Miller | land=forest | 3
+We can pick nuts from the windows here, if you ask it to walk slowly.
+< Slowly, then : grain+14 coin-7
+> No time : coin+5
+@sandstorm Captain | land=desert | 3
+A wall of sand, an hour away. We can cover the houses or cover its eyes. There is not enough cloth for both.
+< The eyes : beast+9 people-9
+> The houses : beast-12 people+6
+@flies Midwife | land=marsh | 3
+The flies are the size of spoons. I can burn herbs, but the smoke makes the beast sneeze.
+< Burn them : people+9 beast-8
+> Scratch and bear it : people-8 beast+4
+
+# ── The Cook, the Child and the Stranger ──
+@soup Cook | - | 2
+I can make one big soup for the whole city. It needs one of everything.
+< One of everything : grain-9 coin-4 people+12
+> Everyone cooks at home : coin+3 people-4
+@pepper Cook | land=desert; once | 2
+Pepper, Speaker. A whole field, growing wild. The guild would cry with joy, and so would I.
+< Pick all of it : coin+14 beast-6
+> Leave it for whoever comes next : people+5
+@kite Child | once | 2
+My kite got caught on its horn. If it blinks I lose it. Can somebody go?
+< I will go : people+7 beast+4
+> We will make another : coin-2 people+2
+@name_it Child | once; day>10 | 2
+Why does it not have a name? Everyone who carries me has a name.
+< You name it : people+8 beast+8 set named
+> It is the Strider : people-3
+@stranger Stranger | once; day>7 | 2
+I came up the tail on my own. I ask for nothing. I only want to see how it ends.
+< You may stay : people-3 set stranger
+> Down you go : people+3 coin+2
+@stranger_knows Stranger | stranger; once; day>14 | 3
+There were nine of these once, each with a city on its back. I was the Speaker of the fifth.
+< What happened? : next stranger_tells
+> Sure you were : people+3 clear stranger
+@stranger_tells Stranger | called | 1
+We never let them meet. They got tired of being alone. If you hear one calling, let yours answer.
+< I will remember : set knows beast+5
+> We have work to do : coin+4
+@call Listener | knows; day>8; once | 5
+Hush. Did you hear that, far away in the south? Ours has lifted its head.
+< Turn south : beast+15 grain-10 coin-8 promise meet 6
+> Keep to the road : beast-18 coin+5
+@meet Pathfinder | called | 1
+There is another one, Speaker. With lights on its back. They have seen us, and ours is singing.
+< Let down the bridge : end met
+> Load the cannons : beast-25 people-10
+@dreams_stay Midwife | dreams; once; day>9 | 4
+Half the city dreams of the same valley now, with a river and a fence. They ask whether we could stop. For good.
+< Look for the valley : promise valley 6 people+8 beast-6
+> We are walkers : people-14 beast+6
+@valley Pathfinder | called | 1
+This is it. The river, and a fence, though I could not say who built it. The Strider is looking at you.
+< Everybody down : end valley
+> A picnic, and on we go : people-9 beast+12 grain+6
+@circle_break Child | circle; once; term>1 | 4
+If it is a circle, we could just go out of it. I am only saying.
+< Out of it, then : beast+12 coin-12 people+6 set free
+> Circles are safe : people-6 coin+5
+@free_sea Pathfinder | free; once; day>6 | 5
+No map has this. Water up to the sky. It is already in up to the knees, and it is wagging its tail.
+< Swim : end sea
+> Back to dry land : beast-14 people+5
+@calf_play Drover | grown | 3
+The calf wants to play. It is only four houses high. It has stepped on the laundry.
+< Let it play : beast+10 people+4 coin-8
+> Send it to walk behind : beast-10 coin+3
+@named_answer Child | named; once; term>1 | 3
+I called it by its name, and it turned its ear. Nobody else saw it. You believe me, do you not?
+< I believe you : people+6 beast+7
+> Bedtime : people-4
+@secret_out Drover | secret; once; day>4 | 4
+They know about the calf. They also know that you knew.
+< Say sorry : people-6 beast+5 clear secret
+> Blame the last Speaker : people-12 coin+4 clear secret
+
+# ── How it ends ──
+! beast0 The Strider lay down in the night and did not get up. It is only asleep, says the Drover. The city learns to be a hill.
+! beast100 It has never been so happy. It rolled over in the grass like a puppy. Nobody blames it.
+! grain0 The last loaf was cut in four hundred pieces. Yours was the smallest. In the morning they had a new Speaker, and you had a ladder.
+! grain100 The store gave way, and a river of grain swept the Speaker's house over the edge. It was a soft landing.
+! people0 You gave a fine speech in the square. The echo clapped. The last rope was still swinging.
+! people100 They carried you on their shoulders, all of them, to the same side. The city leaned, and leaned.
+! coin0 The guild took the keys, the chain and the chair. They let you keep the title for a week, out of pity.
+! coin100 So much gold that the beast's knees shook. The guild asked you kindly to stop being Speaker and start being a statue.
+! met The bridge came down between two cities. Someone on the other side was holding a kite. The two beasts slept with their heads together, and nobody asked where they were going.
+! valley They took down the houses beam by beam and put them up again on the grass. The Strider waited for one spring. Then it left, light as a colt, and looked back once.
+! sea It swam for nine days. The children learned to fish from the windows. On the tenth, there was an island, and the island opened its eyes.
