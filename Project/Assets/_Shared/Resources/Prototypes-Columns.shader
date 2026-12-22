@@ -72,6 +72,8 @@ Shader "Hidden/Prototypes/Columns"
             // Joints between bricks, slabs or planks, and a slightly different tone for each piece
             half Surface (float3 p, float3 n, float kind)
             {
+                // Interpolated, it is 2.0 give or take a hair, which is enough to change every hash below from pixel to pixel
+                kind = round(kind);
                 if (kind < 0.5) return 1.0;
                 float2 uv = abs(n.y) > 0.5 ? p.xz : abs(n.x) > 0.5 ? p.zy : p.xy;
                 // Joints fade out before they are thinner than a pixel. Measured before the rows are shifted, or every shift would show

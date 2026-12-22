@@ -299,6 +299,14 @@ namespace Prototypes.Menu
                 "Show what they think: green is good ground for one of them, and it changes as you move. Then turn the squad off and they walk straight at you. " +
                 "The rifle always kicks the same way, up and then side to side, so you can learn to pull against it.",
                 "The arena shooter genre"),
+            new DemoInfo("31", "Polar Watch", "Night Survival · Four Senses, One Generator", Action,
+                "One night alone at the controls of a polar station, with cameras, three hatches and things that came out of the ice. Each follows one sense: one moves only unwatched, one wants light, one noise, one warmth. The generator cannot run everything, so shutting yourself in is never the answer.",
+                "PW_PolarWatch",
+                new[] { "A, W, D: west, north and east hatch  ·  Q: heater  ·  Space: screen  ·  1 to 0: camera, or click the map",
+                        "On the screen, L: lamp  ·  F: speaker  ·  P: autopilot  ·  M: where they are  ·  Enter: again  ·  N: next night" },
+                "When something scratches, look at that airlock to learn who it is, then give it what it wants somewhere else: a lamp for Lantern, a voice for Echo, a cold room for Thaw. " +
+                "Rime wants nothing, so it gets the hatch; then look away, or it will never leave.",
+                "The night watch survival genre"),
 
 
         };
