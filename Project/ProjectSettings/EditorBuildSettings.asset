@@ -101,5 +101,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/31_PolarWatch/Scenes/PW_PolarWatch.unity
     guid: e6736b40fa6226d41a3cf10264f09f0a
+  - enabled: 1
+    path: Assets/32_KeepTheLight/Scenes/KL_KeepTheLight.unity
+    guid: 93137c27ac32d584099c832bc81178af
+  - enabled: 1
+    path: Assets/33_BorrowedTime/Scenes/BT_BorrowedTime.unity
+    guid: c0ba480c9c9f2884ab43f1976c616179
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

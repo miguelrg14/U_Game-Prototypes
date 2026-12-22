@@ -307,6 +307,22 @@ namespace Prototypes.Menu
                 "When something scratches, look at that airlock to learn who it is, then give it what it wants somewhere else: a lamp for Lantern, a voice for Echo, a cold room for Thaw. " +
                 "Rime wants nothing, so it gets the hatch; then look away, or it will never leave.",
                 "The night watch survival genre"),
+            new DemoInfo("32", "Keep the Light", "Tower Defence · A Way That Changes, a Lamp You Aim", Action,
+                "Twenty waves come out of the sea to put out a lighthouse. Towers on the shore stop them and also stand in their way, so where they go is up to you, and so is the beam: whatever it lights is hurt more.",
+                "KL_KeepTheLight",
+                new[] { "Mouse: aim the beam  ·  Left: build, or choose a tower  ·  1 to 5: which one  ·  U: raise it  ·  X: take it down  ·  Space: call the wave",
+                        "Right drag: turn  ·  Wheel: zoom  ·  F: faster  ·  G: the way they take  ·  P: autopilot  ·  Enter: again  ·  N: another shore" },
+                "Before building, look at the orange arrows: they are the way everybody would take with a tower there. Make them walk past the same corner twice. " +
+                "A spray next to a coil is worth more than two coils, since lightning is double on the wet.",
+                "The tower defence genre"),
+            new DemoInfo("33", "Borrowed Time", "Deck Builder · Cards That Cost Time", Table,
+                "Climb a stopped clock tower with a deck that grows. There are no turns and no energy: each card takes some ticks, and whoever comes due on the clock in the meantime acts. A machine plays hundreds of climbs to tell which cards are too good.",
+                "BT_BorrowedTime",
+                new[] { "Left or 1 to 9: play a card, then choose at whom  ·  Space: wind, for a new hand  ·  Right: put it back",
+                        "P: autopilot  ·  Enter: same tower again  ·  N: another tower" },
+                "Rest the mouse on a card: the clock on top shows how far it would go and who would act before it is done. A tap that puts a blow off by two ticks is often worth more than a guard. " +
+                "Then press Measure and see which cards the best decks had.",
+                "The deck building genre"),
 
 
         };

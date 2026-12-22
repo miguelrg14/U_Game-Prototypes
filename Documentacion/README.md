@@ -47,6 +47,8 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 29 | Terror en primera persona | Género (lista de ideas) | Mapa de probabilidad de la criatura, sonido por el camino andando, linterna con sombras, director de tensión |
 | 30 | Disparos en primera persona | Género (lista de ideas) | Elección de cobertura por puntos, papeles en el grupo, retroceso que se aprende |
 | 31 | Vigilancia nocturna | Género (lista de ideas) | Cuatro criaturas con un sentido cada una, generador con límite de carga, cámaras, piloto que solo sabe lo que ve |
+| 32 | Defensa con torres | Género (lista de ideas) | Campo de distancias que las torres cambian, faro que se apunta, piloto que mide cada celda |
+| 33 | Mazo que crece | Género (lista de ideas) | Cartas que cuestan tiempo, búsqueda en toda la mano, laboratorio para equilibrar |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -86,3 +88,5 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [29 · Night Shift](29_NightShift.md)
 - [30 · Arena Breach](30_ArenaBreach.md)
 - [31 · Polar Watch](31_PolarWatch.md)
+- [32 · Keep the Light](32_KeepTheLight.md)
+- [33 · Borrowed Time](33_BorrowedTime.md)
