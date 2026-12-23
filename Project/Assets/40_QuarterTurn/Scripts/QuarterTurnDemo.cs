@@ -151,7 +151,7 @@ namespace Prototypes.QuarterTurn
         {
             var m = LabInput.MousePosition; bool free = !LabInput.MouseOverPanel && m.x > PanelGUI.LeftInset;
             if (LabInput.LeftDown && free && !held) { if (!busy && jobs.Count == 0 && Hit(m, out heldFace, out heldAt)) { Drop(); held = true; chosen = false; heldFrom = m; } else if (!Hit(m, out _, out _)) orbiting = true; } if (LabInput.RightDown && free) orbiting = true;
-            if (orbiting) { var d = LabInput.MouseDelta * 0.32f; yawTo += d.x; pitchTo = Mathf.Clamp(pitchTo - d.y, -78f, 78f); if (!LabInput.LeftHeld && !LabInput.RightHeld) orbiting = false; }
+            if (orbiting) { var d = LabInput.Look * 0.32f; yawTo += d.x; pitchTo = Mathf.Clamp(pitchTo - d.y, -78f, 78f); if (!LabInput.LeftHeld && !LabInput.RightHeld) orbiting = false; }
             if (!held) return; var drag = m - heldFrom;
             if (!chosen && drag.magnitude > 9f * OverlayScale.Current)
             {

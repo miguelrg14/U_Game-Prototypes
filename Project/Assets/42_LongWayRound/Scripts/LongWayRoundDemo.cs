@@ -247,7 +247,7 @@ namespace Prototypes.LongWayRound
             if (!LabInput.LeftHeld && !took) waitRelease = false;
             if (mouse && !took)
             {
-                var d = LabInput.MouseDelta * 0.11f;
+                var d = LabInput.Look * 0.11f;
                 heading = Quaternion.AngleAxis(d.x, up) * heading;
                 pitch = Mathf.Clamp(pitch + d.y, -30f, 80f);
             }

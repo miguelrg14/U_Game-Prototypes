@@ -136,7 +136,7 @@ namespace Prototypes.ArenaBreach
             }
             if (mouse && !took)
             {
-                var d = LabInput.MouseDelta * sensitivity;
+                var d = LabInput.Look * sensitivity;
                 yaw += d.x;
                 pitch = Mathf.Clamp(pitch - d.y, -85f, 85f);
                 swayX = Mathf.Clamp(swayX - d.x * 0.01f, -0.06f, 0.06f);

@@ -152,7 +152,7 @@ namespace Prototypes.VoxelSandbox
             }
             if (locked && !justLocked)
             {
-                var d = LabInput.MouseDelta;
+                var d = LabInput.Look;
                 yaw += d.x * sensitivity;
                 pitch = Mathf.Clamp(pitch - d.y * sensitivity, -89f, 89f);
                 float wheel = LabInput.Scroll;

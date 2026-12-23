@@ -122,7 +122,7 @@ namespace Prototypes.RuinsQuest
             if (LabInput.KeyDown(Key.F)) locked = locked == null ? Nearest() : null;
             if (locked != null && (!locked.Alive || locked.Room != quest.Room)) locked = locked.Alive ? null : Nearest();
 
-            var look = mouse && !took ? LabInput.MouseDelta * sensitivity : Vector2.zero;
+            var look = mouse && !took ? LabInput.Look * sensitivity : Vector2.zero;
             chase.Step(quest.Ruins.World, quest.Hero.Position, locked != null ? locked.Position : (Vector3?)null, new Vector2(look.x, -look.y), dt);
             if (autopilot) Follow(dt);
 

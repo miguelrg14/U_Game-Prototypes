@@ -132,7 +132,7 @@ namespace Prototypes.FiveFirsts
             editing = Mathf.MoveTowards(editing, edit ? 1f : 0f, dt * 2.5f);
             if (!LabInput.MouseOverPanel)
             {
-                if (LabInput.RightHeld) { yaw += LabInput.MouseDelta.x * 0.25f; tilt = Mathf.Clamp(tilt - LabInput.MouseDelta.y * 0.2f, 4f, 80f); }
+                if (LabInput.RightHeld) { yaw += LabInput.Look.x * 0.25f; tilt = Mathf.Clamp(tilt - LabInput.Look.y * 0.2f, 4f, 80f); }
                 zoom = Mathf.Clamp(zoom * Mathf.Pow(0.9f, LabInput.Scroll), 3f, 70f);
             }
             if (edit) { Handles(); Morph(dt); }

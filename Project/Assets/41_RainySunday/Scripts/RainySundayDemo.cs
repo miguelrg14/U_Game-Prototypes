@@ -205,7 +205,7 @@ namespace Prototypes.RainySunday
             bool seated = e.Job != null && e.Job.Seated;
             if (mouse && !took)
             {
-                var d = LabInput.MouseDelta;
+                var d = LabInput.Look;
                 if (seated) virtualHand = new Vector2(Mathf.Clamp01(virtualHand.x + d.x / 620f), Mathf.Clamp01(virtualHand.y + d.y / 620f));
                 else if (!e.Counting) { yaw += d.x * 0.12f; pitch = Mathf.Clamp(pitch - d.y * 0.12f, -70f, 70f); }
                 next.ActDown |= LabInput.LeftDown; next.Wheel += LabInput.Scroll;

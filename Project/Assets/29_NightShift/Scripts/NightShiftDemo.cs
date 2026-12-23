@@ -118,7 +118,7 @@ namespace Prototypes.NightShift
             }
             if (mouse && !took)
             {
-                var d = LabInput.MouseDelta * sensitivity;
+                var d = LabInput.Look * sensitivity;
                 yaw += d.x;
                 pitch = Mathf.Clamp(pitch - d.y, -80f, 80f);
                 torch |= LabInput.LeftDown;
