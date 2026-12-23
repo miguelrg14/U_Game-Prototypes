@@ -52,6 +52,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 38 | Shape inventory with rules between neighbours · trading · packing by annealing | Light Cargo |
 | 39 | House building with walls, openings and furniture · people with needs · design judged by living in it | Home Made |
 | 40 | Cube of coloured layers · two-phase solver with proofs · the way people learn it, step by step | Quarter Turn |
+| 41 | Hand games in first person · air between rooms · drawings recognised · children who remember | Rainy Sunday |
 
 ## Earlier prototypes
 
@@ -117,6 +118,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A house at dusk with its front walls cut away, somebody at the table and somebody on the sofa in front of the television](docs/media/39_home_made.png) | ![The same kind of house with low walls and the floor coloured by how often each square is trodden](docs/media/39_home_made_steps.png) |
 | **40 · Quarter Turn** | **40 · Quarter Turn: a picture to make** |
 | ![A cube of coloured tiles with its top layer half turned, its hidden faces floating behind it, and the moves to come below](docs/media/40_quarter_turn.png) | ![A cube with a smaller cube drawn on each corner, and the picture that was asked for, unfolded](docs/media/40_quarter_turn_ladder.png) |
+| **41 · Rainy Sunday** | **41 · Rainy Sunday: a lookout for Mr Penguin** |
+| ![A finger drawing a fish on a misted window with rain and lit houses behind, and a card with the fish that Vera asked for](docs/media/41_rainy_sunday.png) | ![A toy penguin on a tower of books, a pan, a drum and a jar on a low table, with three children around it and gauges for height and margin](docs/media/41_rainy_sunday_tower.png) |
 
 ## Highlights
 
@@ -160,6 +163,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Light Cargo (38).** The inventory is the game: a hold of 30 cells, cut open so it is always in sight, and fifteen things with a shape, a weight and a character. Fish wants ice, wool saves vases from storms, the stove burns hay, and an anvil at one end leans the ship, slows it and stops the clocks. Forecasts of pay come from the same rule that spoils things in flight. The autopilot chooses up to three stops and packs by annealing thousands of arrangements, a few milliseconds in each frame. The lab plays the same skies three ways: care earns about 30 % more than putting things anywhere, and packing as tight as it goes is the worst of all, because everything ends up beside everything.
 - **Home Made (39).** Rooms, walls, doors, windows, floors, paint and 25 things to buy, for two people who live in the house while it is being built. They only look at what each thing gives and how long it takes to get there, so a stove at the other end is paid in steps every day. That is also the score: after each change two whole days are lived in a few milliseconds. The architect uses the same rule. It moves something, lives there two days and keeps it if they were happier, and in 500 tries it adds two or three points without knowing what a house is. The light of the lamps stops at the walls, the sun comes in through the windows, and the roof is worked out for any plan.
 - **Quarter Turn (40).** A cube that turns under the mouse, from two layers to five, and a ladder of twelve cubes where the first ones are proved to need as many moves as they say. One solver does it as people learn it: seven stages and a dozen tricks, about 95 moves, each with its reason. The other is Kociemba's two-phase search with its tables worked out in under a second when the game starts: some 20 moves. Nothing about the cube is typed by hand; corners, edges and every table come from turning stickers in space.
+- **Rainy Sunday (41).** Three children, one of you and two hours until their parents are back. What you do with your hands has rules of its own: a drawing on the misted window is compared as a cloud of points, whatever the order of its lines; a glass sings lower the fuller it is; a tower falls at the level where the weight above leaves its support; and in the power cut the air decides which candles live. One open window moves 16 litres a second and nothing happens; a second one on the other side of the flat makes it a thousand, and a candle dies in under half a second. Children have attention, mood and trust, and remember promises. The letter at the end only tells what really happened. An autopilot that plays with the same keys gets 81 points out of 100; doing nothing, 26.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -206,6 +210,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.LightCargo.Tests` | Each thing minds what touches it and nothing further; twice the weight but level is faster; 30,000 random moves never overlap, lose or double a thing; a flight takes the hours foreseen whatever the step; the way round storms never shakes more, and shakes less than 40 % overall; care earns more than anywhere, and anywhere more than tight; what the pilot plans is what goes aboard |
 | `Prototypes.HomeMade.Tests` | Walls make rooms, doors keep them apart and holes join them; 7,200 random purchases never overlap, cross a wall or block a door; nobody walks through anything in twelve houses; they sleep at night, eat at the table and go to work though nobody has a timetable; each of six things is missed when it goes; the architect never makes a house worse and loses nothing; 1,500 spoilt texts never break the reader |
 | `Prototypes.QuarterTurn.Tests` | Turns match rotations in space for cubes of two to five; known words come back home after their known number of times (105, 63, 1260…); there are 18, 243 and 3,240 cubes at one, two and three moves, and the machine agrees with the count; it solves 40 lost cubes in 22 or less; the people's way solves 400 and never breaks a finished stage; every rung of the ladder is exactly as far as it says |
+| `Prototypes.RainySunday.Tests` | Air in and out of every room balances for 200 sets of doors and windows, and twice the wind is twice the flow; two windows on opposite sides carry over 30 times what one does; 300 shaky drawings are recognised in any order of lines and scribbles are not; each glass gives its note within a cent; brick towers stand and fall at the known overhang; nobody walks into a wall; looking by ear finds a hidden child in about 2 looks, and by luck in nearly 5; a kept promise raises trust and a broken one lowers it; the autopilot does 10 Sundays well; every line of 50 letters is true |
 
 ## How to run
 
@@ -267,6 +272,7 @@ Project/                        Unity project
     38_LightCargo/               An airship, its hold as the inventory, and a pilot that packs it
     39_HomeMade/                 A house builder, the two who live in it, and an architect that tries living in each idea
     40_QuarterTurn/              A cube of coloured layers, a two-phase solver and the way people learn it
+    41_RainySunday/              An afternoon with three children: hand games, air between rooms and a true letter
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
@@ -277,5 +283,7 @@ docs/media/                     Screenshots for this README
 
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 - Herbert Kociemba, [The Two-Phase-Algorithm](https://kociemba.org/cube.htm): the machine of demo 40.
+- Radu-Daniel Vatavu, Lisa Anthony and Jacob Wobbrock, "Gestures as point clouds: a $P recognizer for user interface prototypes" (2012): the drawings of demo 41.
+- A. P. French, "In vino veritas: a study of wineglass acoustics" (1983): the glasses of demo 41.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).

@@ -56,6 +56,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 38 | Inventario de formas y comercio | Géneros de empaquetar y de comerciar | Reglas entre vecinos, equilibrio, recocido simulado, rutas entre tormentas |
 | 39 | Constructor de casas habitadas | Género de simulación de vida | Muros en las aristas, objetos que anuncian lo que dan, diseño juzgado viviendo en él, luz por mapa del plano |
 | 40 | Cubo de capas de colores | Kociemba; Lague (`R32`), solo la idea | Dos resolutores: el de personas por etapas y el de dos fases con tablas propias; niveles con el mínimo demostrado |
+| 41 | Tarde de lluvia con tres niños | Vatavu y otros; French; Lague (`R13`), solo la idea | Juegos de manos con reglas propias, aire entre habitaciones, estática de una torre, niños con memoria y una carta que solo cuenta lo ocurrido |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -104,3 +105,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [38 · Light Cargo](38_LightCargo.md)
 - [39 · Home Made](39_HomeMade.md)
 - [40 · Quarter Turn](40_QuarterTurn.md)
+- [41 · Rainy Sunday](41_RainySunday.md)

@@ -128,5 +128,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/40_QuarterTurn/Scenes/QT_QuarterTurn.unity
     guid: c6ccdb0c5c43b7f4dbd72dc44f191d47
+  - enabled: 1
+    path: Assets/41_RainySunday/Scenes/RS_RainySunday.unity
+    guid: bc13573f65ab4e04fb419a63ddec9646
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

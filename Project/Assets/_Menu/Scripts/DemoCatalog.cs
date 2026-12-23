@@ -380,6 +380,15 @@ namespace Prototypes.Menu
                 "Ask for both ways on the last rung: about a hundred moves in seven stages that make sense, or some twenty that seem to do nothing until the very end. " +
                 "On the first rungs the machine says that its way is the shortest, and that is a proof.",
                 "Herbert Kociemba, \"The Two-Phase-Algorithm\"; Sebastian Lague, \"Coding Adventure: Rubik's Cube\", for the idea"),
+            new DemoInfo("41", "Rainy Sunday", "Three Children · One Babysitter", Rivals,
+                "It rains, the parents are back at six, and three children want you at once. Draw on the misted window, tune water glasses, pile up kitchen things for a toy penguin, play hide and seek by ear and keep the candles alive in a power cut. A letter then tells what really happened.",
+                "RS_RainySunday",
+                new[] { "WASD and mouse: walk and look  ·  Shift: hurry  ·  E: answer, use or hold  ·  Q: in a minute  ·  F: praise  ·  X: leave a game",
+                        "In a game: mouse moves your hand, left button acts, right button does the other thing, wheel turns or fine-tunes",
+                        "P: autopilot  ·  R: again  ·  N: another Sunday  ·  V: show the air  ·  Tab: free the mouse" },
+                "Open one window and nothing happens to the candles. Open a second one on the other side of the flat and they go out. " +
+                "Promise a child a minute and watch the clock. Then let the autopilot take a Sunday and read the letter.",
+                "Vatavu, Anthony and Wobbrock, \"Gestures as point clouds: a $P recognizer\"; A. P. French, \"In vino veritas\"; Sebastian Lague's family game, for the genre idea"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
