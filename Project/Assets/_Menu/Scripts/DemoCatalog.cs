@@ -363,6 +363,14 @@ namespace Prototypes.Menu
                 "A green mark is one thing helping another, and a red one is harm. Things can be moved in the air too. " +
                 "The autopilot moves everything about in its head thousands of times, and the lab shows why packing tight is the worst way: everything ends up beside everything.",
                 "The packing and trading genres"),
+            new DemoInfo("39", "Home Made", "House Builder · People Who Live in It", Rivals,
+                "Raise walls, open doors and windows, lay floors and buy furniture for the two people who live there. A house is judged by living in it: each change is tried for two whole days in a blink, and what they walk, wait and miss is its score.",
+                "HM_HomeMade",
+                new[] { "1 to 8: tools  ·  Click a thing to move it, R: turn, C: colour, X: sell  ·  Z, Y: undo and redo",
+                        "Right drag: orbit  ·  V: walls  ·  F: footsteps  ·  P: architect  ·  N, E: another house, empty plot  ·  Space, T: pause, faster" },
+                "Each of them only looks at what every thing gives and how long it takes to get there. Move the stove to the other end and see how far they walk. " +
+                "The architect knows nothing about houses either: it moves something, lives there two days and keeps it if they were happier.",
+                "The life simulation genre"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

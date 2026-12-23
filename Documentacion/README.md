@@ -54,6 +54,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 36 | Fuga con rutinas y guardias | Género (petición) | Horarios, conos de visión, planificador en espacio y tiempo, fabricar |
 | 37 | Criaturas que evolucionan y se editan | Género (petición) | Selección natural, editor de criaturas, mallas y andares procedurales |
 | 38 | Inventario de formas y comercio | Géneros de empaquetar y de comerciar | Reglas entre vecinos, equilibrio, recocido simulado, rutas entre tormentas |
+| 39 | Constructor de casas habitadas | Género de simulación de vida | Muros en las aristas, objetos que anuncian lo que dan, diseño juzgado viviendo en él, luz por mapa del plano |
 
 > En 06–08 la idea de partida es mía, y de 09 en adelante sale de mi lista de géneros: se toma el género y la mecánica,
 > nunca el nombre, los personajes, los niveles ni el aspecto de un juego concreto. Todas se reescriben desde cero, igual que las demás.
@@ -100,3 +101,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [36 · Late Checkout](36_LateCheckout.md)
 - [37 · Five Firsts](37_FiveFirsts.md)
 - [38 · Light Cargo](38_LightCargo.md)
+- [39 · Home Made](39_HomeMade.md)

@@ -1,0 +1,25 @@
+{
+    "name": "Prototypes.HomeMade.Tests",
+    "rootNamespace": "Prototypes.HomeMade.Tests",
+    "references": [
+        "Prototypes.Shared",
+        "Prototypes.HomeMade",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -495,7 +495,7 @@ namespace Prototypes.LightCargo
 
         void Card(Piece p, float u)
         {
-            float w = 8.6f * u, h = 1.62f * u; var c = On(new Vector3(0f, p.Aboard || held != null ? -4.6f : 6.2f, 0f), 0f, 0f);
+            float w = 8.6f * u, h = 1.62f * u; var c = On(new Vector3(0f, 6.2f, 0f), 0f, 0f);
             var r = new Rect(c.x - w / 2f, c.y - h / 2f, w, h);
             LabSkin.DrawRounded(r, 9f * K, new Color(0.06f, 0.07f, 0.11f, 0.93f));
             float pad = 0.22f * u, line = 0.44f * u;
