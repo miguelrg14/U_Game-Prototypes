@@ -389,6 +389,15 @@ namespace Prototypes.Menu
                 "Open one window and nothing happens to the candles. Open a second one on the other side of the flat and they go out. " +
                 "Promise a child a minute and watch the clock. Then let the autopilot take a Sunday and read the letter.",
                 "Vatavu, Anthony and Wobbrock, \"Gestures as point clouds: a $P recognizer\"; A. P. French, \"In vino veritas\"; Sebastian Lague's family game, for the genre idea"),
+            new DemoInfo("42", "Long Way Round", "Needles in Orbit · Sewing From Three Sides", Action,
+                "You are the tailor of a planet of quilt, so small that a needle thrown well goes right round it and comes back to your hand. Moth-kind crawl out of tears in the cloth to steal the six buttons that hold it together, and a tear is only sewn by needles that cross it from three different sides.",
+                "LW_LongWayRound",
+                new[] { "WASD: walk  ·  Mouse: aim  ·  Space: jump  ·  Hold left: draw, let go: throw",
+                        "Hold right: catch your needle  ·  E: pins, close  ·  F: mark a target and see both ways to it  ·  G: aim help  ·  V: ride the needle",
+                        "P: autopilot  ·  1 2 3: how hard  ·  Enter: again  ·  N: another order  ·  Tab: free the mouse" },
+                "From one spot the short way and the long way reach a tear from opposite sides, so two stitches need no walking. " +
+                "A needle past half way round turns gold, hits twice as hard and goes through shells. The weevils aim with the same solver you have, from over the horizon.",
+                "Sebastian Lague, \"This Little Piggy\", for the genre"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

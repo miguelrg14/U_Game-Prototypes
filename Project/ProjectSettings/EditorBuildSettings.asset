@@ -131,5 +131,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/41_RainySunday/Scenes/RS_RainySunday.unity
     guid: bc13573f65ab4e04fb419a63ddec9646
+  - enabled: 1
+    path: Assets/42_LongWayRound/Scenes/LW_LongWayRound.unity
+    guid: 1019d96f873f12c4283673b3087ffe06
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
