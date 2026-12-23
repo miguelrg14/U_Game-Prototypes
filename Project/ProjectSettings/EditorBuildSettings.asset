@@ -125,5 +125,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/39_HomeMade/Scenes/HM_HomeMade.unity
     guid: 1df6b896579699d4d940e9a430c69f10
+  - enabled: 1
+    path: Assets/40_QuarterTurn/Scenes/QT_QuarterTurn.unity
+    guid: c6ccdb0c5c43b7f4dbd72dc44f191d47
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

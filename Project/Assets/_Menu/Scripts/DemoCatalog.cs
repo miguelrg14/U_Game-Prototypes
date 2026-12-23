@@ -371,6 +371,15 @@ namespace Prototypes.Menu
                 "Each of them only looks at what every thing gives and how long it takes to get there. Move the stove to the other end and see how far they walk. " +
                 "The architect knows nothing about houses either: it moves something, lives there two days and keeps it if they were happier.",
                 "The life simulation genre"),
+            new DemoInfo("40", "Quarter Turn", "Cube Puzzle · Two Ways of Solving It", Table,
+                "A cube of coloured layers that turn under the mouse, and a ladder of twelve to climb: each rung says how many moves are enough, and up to eight it is proved that fewer are not. Two of them know the way: one does it as people learn it and the other looks for the shortest.",
+                "QT_QuarterTurn",
+                new[] { "Drag a tile: turn its layer  ·  Drag outside or right drag: look around  ·  M: hidden faces",
+                        "U D L R F B: turn a face, with Shift the other way  ·  Z, Y: undo and redo",
+                        "Enter: start again or mix  ·  N: next  ·  Space: stop and go on with the way" },
+                "Ask for both ways on the last rung: about a hundred moves in seven stages that make sense, or some twenty that seem to do nothing until the very end. " +
+                "On the first rungs the machine says that its way is the shortest, and that is a proof.",
+                "Herbert Kociemba, \"The Two-Phase-Algorithm\"; Sebastian Lague, \"Coding Adventure: Rubik's Cube\", for the idea"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

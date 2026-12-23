@@ -51,6 +51,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 37 | Evolution on an island · creature editor · procedural bodies and gaits · body search | Five Firsts |
 | 38 | Shape inventory with rules between neighbours · trading · packing by annealing | Light Cargo |
 | 39 | House building with walls, openings and furniture · people with needs · design judged by living in it | Home Made |
+| 40 | Cube of coloured layers · two-phase solver with proofs · the way people learn it, step by step | Quarter Turn |
 
 ## Earlier prototypes
 
@@ -114,6 +115,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![An airship cut open over a floating island, with the things in its hold and more waiting on the pier](docs/media/38_light_cargo.png) | ![The hold of the airship loaded, and the lab comparing three ways of packing](docs/media/38_light_cargo_lab.png) |
 | **39 · Home Made** | **39 · Home Made: where they walk** |
 | ![A house at dusk with its front walls cut away, somebody at the table and somebody on the sofa in front of the television](docs/media/39_home_made.png) | ![The same kind of house with low walls and the floor coloured by how often each square is trodden](docs/media/39_home_made_steps.png) |
+| **40 · Quarter Turn** | **40 · Quarter Turn: a picture to make** |
+| ![A cube of coloured tiles with its top layer half turned, its hidden faces floating behind it, and the moves to come below](docs/media/40_quarter_turn.png) | ![A cube with a smaller cube drawn on each corner, and the picture that was asked for, unfolded](docs/media/40_quarter_turn_ladder.png) |
 
 ## Highlights
 
@@ -156,6 +159,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Five Firsts (37).** Fourteen numbers make a body, and everything follows from them: what it reaches, how fast it runs and swims, how far it sees, and what it costs. Wild kinds pay the cost in hunger and change from parents to children with nobody choosing; yours is edited at the nest, by pulling its parts, to do five things that ask for different bodies. Where food hangs high the necks grow, and where there are hunters the eyes do. Each body is one skin worked out from a distance field, bends in the vertex shader, and puts its feet where they are needed. A search dreams up a body for each task, and the autopilot does all five.
 - **Light Cargo (38).** The inventory is the game: a hold of 30 cells, cut open so it is always in sight, and fifteen things with a shape, a weight and a character. Fish wants ice, wool saves vases from storms, the stove burns hay, and an anvil at one end leans the ship, slows it and stops the clocks. Forecasts of pay come from the same rule that spoils things in flight. The autopilot chooses up to three stops and packs by annealing thousands of arrangements, a few milliseconds in each frame. The lab plays the same skies three ways: care earns about 30 % more than putting things anywhere, and packing as tight as it goes is the worst of all, because everything ends up beside everything.
 - **Home Made (39).** Rooms, walls, doors, windows, floors, paint and 25 things to buy, for two people who live in the house while it is being built. They only look at what each thing gives and how long it takes to get there, so a stove at the other end is paid in steps every day. That is also the score: after each change two whole days are lived in a few milliseconds. The architect uses the same rule. It moves something, lives there two days and keeps it if they were happier, and in 500 tries it adds two or three points without knowing what a house is. The light of the lamps stops at the walls, the sun comes in through the windows, and the roof is worked out for any plan.
+- **Quarter Turn (40).** A cube that turns under the mouse, from two layers to five, and a ladder of twelve cubes where the first ones are proved to need as many moves as they say. One solver does it as people learn it: seven stages and a dozen tricks, about 95 moves, each with its reason. The other is Kociemba's two-phase search with its tables worked out in under a second when the game starts: some 20 moves. Nothing about the cube is typed by hand; corners, edges and every table come from turning stickers in space.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Prototypes.Shared`, and keeps its rules under `Scripts/Core` so the EditMode tests can play the game without a scene.
 
 ## Tests
@@ -201,6 +205,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Prototypes.FiveFirsts.Tests` | Where food is high they grow tall, and where it is low they do not; with hunters, those who graze see further; the island never empties nor overflows; each first can be done with the matter there is, and no body does all; the pilot does all five; a body never costs more than there is; every skin is closed and symmetric; the same island lives the same life |
 | `Prototypes.LightCargo.Tests` | Each thing minds what touches it and nothing further; twice the weight but level is faster; 30,000 random moves never overlap, lose or double a thing; a flight takes the hours foreseen whatever the step; the way round storms never shakes more, and shakes less than 40 % overall; care earns more than anywhere, and anywhere more than tight; what the pilot plans is what goes aboard |
 | `Prototypes.HomeMade.Tests` | Walls make rooms, doors keep them apart and holes join them; 7,200 random purchases never overlap, cross a wall or block a door; nobody walks through anything in twelve houses; they sleep at night, eat at the table and go to work though nobody has a timetable; each of six things is missed when it goes; the architect never makes a house worse and loses nothing; 1,500 spoilt texts never break the reader |
+| `Prototypes.QuarterTurn.Tests` | Turns match rotations in space for cubes of two to five; known words come back home after their known number of times (105, 63, 1260…); there are 18, 243 and 3,240 cubes at one, two and three moves, and the machine agrees with the count; it solves 40 lost cubes in 22 or less; the people's way solves 400 and never breaks a finished stage; every rung of the ladder is exactly as far as it says |
 
 ## How to run
 
@@ -261,6 +266,7 @@ Project/                        Unity project
     37_FiveFirsts/               Evolution, a creature editor and bodies made from a distance field
     38_LightCargo/               An airship, its hold as the inventory, and a pilot that packs it
     39_HomeMade/                 A house builder, the two who live in it, and an architect that tries living in each idea
+    40_QuarterTurn/              A cube of coloured layers, a two-phase solver and the way people learn it
 Prototypes/
     06_Battle-Paperplanes/      The original paper plane shooter (ESNE), a separate Unity project
 Documentacion/                  Study notes for each demo (Spanish)
@@ -270,5 +276,6 @@ docs/media/                     Screenshots for this README
 ## References
 
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
+- Herbert Kociemba, [The Two-Phase-Algorithm](https://kociemba.org/cube.htm): the machine of demo 40.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).
