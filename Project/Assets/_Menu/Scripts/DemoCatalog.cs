@@ -355,6 +355,14 @@ namespace Prototypes.Menu
                 "The bars on top say how ready this body is for each thing. Nobody chooses who does well among the wild ones: whoever eats enough leaves children nearly like them, " +
                 "and the chart shows where that leads. The lab lives the same start on three islands.",
                 "The evolution genre"),
+            new DemoInfo("38", "Light Cargo", "Shapes in a Hold · Neighbours · Balance", Rivals,
+                "An airship, six islands and six days to pay for it. The hold is in sight, and what goes in it has a shape, a weight and a character: fish wants ice, the cat wants fish, the stove burns the hay, and an anvil at one end leans the whole ship.",
+                "LC_LightCargo",
+                new[] { "Drag things from the pier to the hold  ·  R or right click: turn  ·  Click an island, then Space: cast off",
+                        "Hold T: let time run  ·  Q: pack it for me  ·  P: autopilot  ·  A: go round storms  ·  N: another sky" },
+                "A green mark is one thing helping another, and a red one is harm. Things can be moved in the air too. " +
+                "The autopilot moves everything about in its head thousands of times, and the lab shows why packing tight is the worst way: everything ends up beside everything.",
+                "The packing and trading genres"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

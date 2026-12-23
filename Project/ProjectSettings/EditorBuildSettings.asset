@@ -119,5 +119,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/37_FiveFirsts/Scenes/FF_FiveFirsts.unity
     guid: 0c8a78ca5de5a16459e9840b1f358ed8
+  - enabled: 1
+    path: Assets/38_LightCargo/Scenes/LC_LightCargo.unity
+    guid: c80e048c7ca9b3442917d6f5d63401ac
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
